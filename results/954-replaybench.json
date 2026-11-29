@@ -1,0 +1,40 @@
+{
+  "provenance": {
+    "command": "cargo run --locked -q --release -- replaybench --seed 7 --receipts 500 --out results/954-replaybench.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T15:31:12Z",
+    "wall_s": 0.002904561
+  },
+  "receipts": 500,
+  "replay": {
+    "accept_rate_by_policy": {
+      "no_nonce": 1.0,
+      "per_request_nonce": 0.0,
+      "per_session_nonce": 1.0
+    },
+    "constant_accept_baseline": {
+      "fresh_false_reject_rate": 0.0,
+      "replay_accept_rate": 1.0
+    },
+    "cross_session_accept_rate_by_policy": {
+      "no_nonce": 1.0,
+      "per_request_nonce": 0.0,
+      "per_session_nonce": 0.0
+    },
+    "fresh_false_reject_rate_by_policy": {
+      "no_nonce": 0.0,
+      "per_request_nonce": 0.0,
+      "per_session_nonce": 0.0
+    }
+  },
+  "seed": 7
+}

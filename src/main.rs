@@ -130,6 +130,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free replay benchmark: accept rate by verifier nonce policy.
+    Replaybench {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        receipts: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free false-tamper benchmark: raw-bytes vs canonicalising verifier.
     Canonbench {
         #[arg(long)]
@@ -430,6 +439,33 @@ fn main() -> anyhow::Result<()> {
             if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
             std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
             println!("{}", serde_json::to_string_pretty(&v["truncation_sweep"])?);
+        }
+        Cmd::Replaybench { seed, receipts, out } => {
+            let started = std::time::SystemTime::now();
+            let t0 = std::time::Instant::now();
+            let mut v = attestchain::replaybench::run(seed, receipts);
+            let ts = started.duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            let (days, rem) = (ts / 86400, ts % 86400);
+            let z = days as i64 + 719468;
+            let era = z / 146097;
+            let doe = z - era * 146097;
+            let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+            let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+            let mp = (5 * doy + 2) / 153;
+            let d = doy - (153 * mp + 2) / 5 + 1;
+            let m = if mp < 10 { mp + 3 } else { mp - 9 };
+            let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+            v["provenance"] = serde_json::json!({
+                "started_at": format!("{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z", y, m, d, rem / 3600, rem % 3600 / 60, rem % 60),
+                "seeds": [seed],
+                "command": format!("cargo run --locked -q --release -- replaybench --seed {seed} --receipts {receipts} --out results/954-replaybench.json"),
+                "hardware": format!("{} {} (cpu only)", std::env::consts::OS, std::env::consts::ARCH),
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded in-process generator, no external data", "license": "MIT (own code)"}],
+            });
+            if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
+            println!("{}", serde_json::to_string_pretty(&v["replay"])?);
         }
         Cmd::Outagesweep { seed, chains, len, period, out } => {
             let started = std::time::SystemTime::now();

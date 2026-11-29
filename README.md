@@ -149,3 +149,13 @@ only when a gossip exchange pairs readers holding different heads. At R=8 the me
 (`/fork_sweep/analytic_limit_share_by_readers/8`). Single-log verification detected 0 forks
 (`/fork_sweep/single_log_detected_total`). Limit: synthetic logs, uniform gossip partners, no adversarial
 reader placement.
+
+## Replay benchmark (synthetic, model-free)
+
+`attestchain replaybench --seed 7 --receipts 500 --out results/954-replaybench.json`
+builds seeded synthetic nonce-bound receipts (hash tags, no vendor data) and replays each one under three verifier
+policies. Within-session replay accept rate is 1.0 for no-nonce
+(`/replay/accept_rate_by_policy/no_nonce`) and per-session-nonce
+(`/replay/accept_rate_by_policy/per_session_nonce`), and 0.0 for per-request-nonce
+(`/replay/accept_rate_by_policy/per_request_nonce`). Fresh false-reject rate is 0.0 for all three. Limit: the
+policies are modelled in-process, so this shows a property of the nonce scheme, not of any provider.

@@ -18,6 +18,7 @@ pub mod forksweep;
 pub mod http;
 pub mod logcost;
 pub mod outagesweep;
+pub mod replaybench;
 pub mod tamper;
 pub mod truncsweep;
 

@@ -150,3 +150,17 @@ Falsifier: detected share differs from 1 - 2^(1-R) by more than 0.03 at any R, o
 increases with R, or single-log verification detects any fork.
 
 Command: `cargo run --locked -q --release -- forksweep --seed 7 --trials 2000 --rounds 100 --gossip 0.1 --out results/761-forksweep.json`
+
+## 2026-11-29T15:31:00Z replaybench proposal:2f587ddab0028989fb1dc4d62109626228565347c2703107aec5eac1ff3426ad
+
+Hypothesis: on seeded synthetic nonce-bound receipts, a per-session-nonce policy accepts 100% of within-session
+replays of a valid receipt, a no-nonce policy accepts 100% of replays, and a per-request-nonce policy accepts 0% of
+replays, while all three have a fresh-receipt false-reject rate of 0. A constant-accept baseline is reported.
+
+Pre-registered metric: `/replay/accept_rate_by_policy/per_session_nonce`.
+Expected: equals 1.0 (expected_range 0.99 to 1.0).
+
+Falsifier: per-session-nonce replay accept rate below 0.99, or per-request-nonce replay accept rate above 0.0, or any
+fresh false rejection.
+
+Command: `cargo run --locked -q --release -- replaybench --seed 7 --receipts 500 --out results/954-replaybench.json`
