@@ -164,3 +164,18 @@ Falsifier: per-session-nonce replay accept rate below 0.99, or per-request-nonce
 fresh false rejection.
 
 Command: `cargo run --locked -q --release -- replaybench --seed 7 --receipts 500 --out results/954-replaybench.json`
+
+## 2026-11-29T19:54:21Z refillsweep proposal:5c1616feccb237f8414218a3d062fe1e259c7c871fedcaed017809e55350daed
+
+Hypothesis: on seeded 64-record synthetic SHA-256-linked logs where the newest k (1 to 8) records are removed and
+replaced by k fresh valid-linked records, chain-only verification and a length (row-id) anchor detect 0% of refills,
+while a head-hash anchor detects 100%, with a false-reject rate of 0 on untampered logs. A constant-accept baseline is
+reported.
+
+Pre-registered metric: `/refill/detection_rate_by_anchor/length_anchor`.
+Expected: equals 0.0 (expected_range 0.0 to 0.01); chain-only 0.0; head-hash anchor 1.0.
+
+Falsifier: length-anchor or chain-only detection above 0.01, head-hash anchor detection below 0.99, or any false
+reject on untampered logs.
+
+Command: `cargo run --locked -q --release -- refillsweep --seed 7 --chains 2000 --len 64 --out results/1004-refillsweep.json`

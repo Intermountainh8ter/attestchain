@@ -1,0 +1,50 @@
+{
+  "chains": 2000,
+  "len": 64,
+  "max_k": 8,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- refillsweep --seed 7 --chains 2000 --len 64 --out results/1004-refillsweep.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T19:54:49Z",
+    "wall_s": 5.626322256
+  },
+  "refill": {
+    "anchor_bytes": {
+      "chain_only": 0,
+      "head_hash_anchor": 32,
+      "length_anchor": 8
+    },
+    "detection_rate_by_anchor": {
+      "chain_only": 0.0,
+      "constant_accept_baseline": 0.0,
+      "head_hash_anchor": 1.0,
+      "length_anchor": 0.0
+    },
+    "head_hash_detection_rate_by_k": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0
+    },
+    "trials": 16000,
+    "untampered_false_rejects": {
+      "chain_only": 0,
+      "head_hash_anchor": 0,
+      "length_anchor": 0
+    }
+  },
+  "seed": 7
+}

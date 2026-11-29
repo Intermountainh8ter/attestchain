@@ -159,3 +159,13 @@ policies. Within-session replay accept rate is 1.0 for no-nonce
 (`/replay/accept_rate_by_policy/per_session_nonce`), and 0.0 for per-request-nonce
 (`/replay/accept_rate_by_policy/per_request_nonce`). Fresh false-reject rate is 0.0 for all three. Limit: the
 policies are modelled in-process, so this shows a property of the nonce scheme, not of any provider.
+
+## Refill sweep (synthetic, model-free)
+
+`attestchain refillsweep --seed 7 --chains 2000 --len 64 --out results/1004-refillsweep.json`
+removes the newest k (1 to 8) records of seeded SHA-256-linked logs and appends k fresh valid-linked records.
+Chain-only verification detects refills at rate 0.0 (`/refill/detection_rate_by_anchor/chain_only`), a length
+(row-id) anchor at 0.0 (`/refill/detection_rate_by_anchor/length_anchor`), and a head-hash anchor at 1.0
+(`/refill/detection_rate_by_anchor/head_hash_anchor`), with 0 false rejects on untampered logs
+(`/refill/untampered_false_rejects/head_hash_anchor`). Anchor sizes are 8 bytes for length and 32 bytes for
+head hash (`/refill/anchor_bytes`). Limit: synthetic logs; this shows a property of the construction, not of any provider.
