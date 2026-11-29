@@ -169,3 +169,11 @@ Chain-only verification detects refills at rate 0.0 (`/refill/detection_rate_by_
 (`/refill/detection_rate_by_anchor/head_hash_anchor`), with 0 false rejects on untampered logs
 (`/refill/untampered_false_rejects/head_hash_anchor`). Anchor sizes are 8 bytes for length and 32 bytes for
 head hash (`/refill/anchor_bytes`). Limit: synthetic logs; this shows a property of the construction, not of any provider.
+
+## Fleet audit-log cost (SIMULATED, model-free)
+
+`attestchain fleetlog --seed 7 --records 64 --max-agents 1024 --out results/1028-fleetlog.json` counts SHA-256 calls on
+synthetic records. Appending costs 1 hash per record in both a single global chain and per-agent chains with a Merkle
+root. Auditing one agent costs 65536 hashes in the global chain against 75 per-agent at 1024 agents, a ratio of
+873.8133333333334 (`/overhead/audit_hash_ratio_at_max_n`), strictly increasing with agent count
+(`/overhead/ratio_strictly_increasing`). Limit: this counts hash calls, not wall time, and models no provider.

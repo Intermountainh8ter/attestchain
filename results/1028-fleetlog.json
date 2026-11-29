@@ -1,0 +1,129 @@
+{
+  "note": "SIMULATED: counts SHA-256 calls on synthetic records; not a timing measurement of any provider.",
+  "overhead": {
+    "all_valid_audits_verified": true,
+    "audit_hash_ratio_at_max_n": 873.8133333333334,
+    "constant_accept_baseline": {
+      "audit_hashes": 0,
+      "detects_tamper": false
+    },
+    "ratio_strictly_increasing": true,
+    "records_per_agent": 64,
+    "rows": [
+      {
+        "agents": 1,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 0.9846153846153847,
+        "audit_hashes_global": 64,
+        "audit_hashes_per_agent": 65,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 2,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 1.9393939393939394,
+        "audit_hashes_global": 128,
+        "audit_hashes_per_agent": 66,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 4,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 3.8208955223880596,
+        "audit_hashes_global": 256,
+        "audit_hashes_per_agent": 67,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 8,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 7.529411764705882,
+        "audit_hashes_global": 512,
+        "audit_hashes_per_agent": 68,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 16,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 14.840579710144928,
+        "audit_hashes_global": 1024,
+        "audit_hashes_per_agent": 69,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 32,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 29.257142857142856,
+        "audit_hashes_global": 2048,
+        "audit_hashes_per_agent": 70,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 64,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 57.690140845070424,
+        "audit_hashes_global": 4096,
+        "audit_hashes_per_agent": 71,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 128,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 113.77777777777777,
+        "audit_hashes_global": 8192,
+        "audit_hashes_per_agent": 72,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 256,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 224.43835616438355,
+        "audit_hashes_global": 16384,
+        "audit_hashes_per_agent": 73,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 512,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 442.81081081081084,
+        "audit_hashes_global": 32768,
+        "audit_hashes_per_agent": 74,
+        "valid_audit_verified": true
+      },
+      {
+        "agents": 1024,
+        "append_hashes_per_record_global": 1.0,
+        "append_hashes_per_record_per_agent": 1.0,
+        "audit_hash_ratio": 873.8133333333334,
+        "audit_hashes_global": 65536,
+        "audit_hashes_per_agent": 75,
+        "valid_audit_verified": true
+      }
+    ]
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- fleetlog --seed 7 --records 64 --max-agents 1024 --out results/1028-fleetlog.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T22:01:10Z",
+    "wall_s": 0.122476194
+  }
+}

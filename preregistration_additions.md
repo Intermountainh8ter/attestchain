@@ -179,3 +179,19 @@ Falsifier: length-anchor or chain-only detection above 0.01, head-hash anchor de
 reject on untampered logs.
 
 Command: `cargo run --locked -q --release -- refillsweep --seed 7 --chains 2000 --len 64 --out results/1004-refillsweep.json`
+
+## 2026-11-29T22:00:45Z fleetlog proposal:b578267326c13d4b491732cef3ae57f03edbf4dafa85b870b92aa85cef656a01
+
+Hypothesis: with 64 records per agent, appending costs 1 SHA-256 call per record in both a single global hash-chained
+log and per-agent chains anchored by a per-epoch Merkle root, but auditing one agent's records costs N*64 hashes in the
+global chain (replay from genesis) against 64 chain hashes plus 1 leaf hash plus log2(N) Merkle-proof hashes per-agent.
+At N=1024 the global-to-per-agent audit hash ratio is 65536/75 = 873.8 and grows with N. A constant-accept baseline
+(0 hashes) is reported as the degenerate row. SIMULATED, model-free hash counting.
+
+Pre-registered metric: `/overhead/audit_hash_ratio_at_max_n`.
+Expected: ratio equals 873.8 at N=1024 (expected_range 850 to 900), strictly increasing with N.
+
+Falsifier: ratio at N=1024 outside 850 to 900, ratio not strictly increasing across N, any valid audit failing
+verification, or append hashes per record differing from 1 in either design.
+
+Command: `cargo run --locked -q --release -- fleetlog --seed 7 --records 64 --max-agents 1024 --out results/1028-fleetlog.json`
