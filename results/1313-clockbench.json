@@ -1,0 +1,241 @@
+{
+  "chains": 200,
+  "clock": {
+    "by_case_backdate_300s": {
+      "no_check": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "window_large": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "window_small": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "by_case_backdate_30s": {
+      "no_check": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "window_large": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "window_small": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "by_case_backdate_5s": {
+      "no_check": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "window_large": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "window_small": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_case_honest_monotone": {
+      "no_check": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "strict": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "window_large": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "window_small": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_case_honest_step": {
+      "no_check": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "window_large": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "window_small": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "no_check_detection_share_backdate_300s": 0.0,
+    "no_check_detection_share_backdate_30s": 0.0,
+    "no_check_detection_share_backdate_5s": 0.0,
+    "no_check_false_alarm_share_honest_monotone": 0.0,
+    "no_check_false_alarm_share_honest_step": 0.0,
+    "strict_detection_share_backdate_300s": 1.0,
+    "strict_detection_share_backdate_30s": 1.0,
+    "strict_detection_share_backdate_5s": 1.0,
+    "strict_false_alarm_share_honest": 1.0,
+    "strict_false_alarm_share_honest_monotone": 0.0,
+    "strict_false_alarm_share_honest_step": 1.0,
+    "window_large_detection_share_backdate_300s": 1.0,
+    "window_large_detection_share_backdate_30s": 0.0,
+    "window_large_detection_share_backdate_5s": 0.0,
+    "window_large_false_alarm_share_honest_monotone": 0.0,
+    "window_large_false_alarm_share_honest_step": 0.0,
+    "window_small_detection_share_backdate_300s": 1.0,
+    "window_small_detection_share_backdate_30s": 1.0,
+    "window_small_detection_share_backdate_5s": 0.0,
+    "window_small_false_alarm_share_honest_monotone": 0.0,
+    "window_small_false_alarm_share_honest_step": 1.0
+  },
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- clockbench --seed 7 --chains 200 --len 16 --out results/1313-clockbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:42:19Z",
+    "wall_s": 0.12257407
+  },
+  "seed": 7,
+  "shifts_s": [
+    5,
+    30,
+    300
+  ],
+  "step_s": 30,
+  "window_large_s": 60,
+  "window_small_s": 10
+}

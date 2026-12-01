@@ -271,3 +271,16 @@ truncating, the marker-aware verifier labels it clean at 1.0 (`/tail/truncation_
 Untampered logs are labelled clean at 1.0 in both modes (`/tail/unchanged_with_marker_labelled_clean_share`). Limit:
 synthetic logs with unkeyed hashes; the marker only helps if the attacker cannot re-write it, which needs a signature
 or an externally held count.
+
+## Clock-anomaly benchmark (synthetic, model-free)
+
+`attestchain clockbench --seed 7 --chains 200 --len 16 --out results/1313-clockbench.json`
+builds seeded synthetic hash-chained records whose timestamps are part of the hash. Honest chains carry one backward
+clock step of 30 s (`/step_s`); separate seeded attacks append a re-hashed record backdated by 5, 30 or 300 s
+(`/shifts_s`). A strict-monotonic verifier rejects every honest chain with the step, a false-alarm share of 1.0
+(`/clock/strict_false_alarm_share_honest`), against 0.0 for no timestamp check
+(`/clock/no_check_false_alarm_share_honest_step`). A 60 s tolerance window rejects none of them
+(`/clock/window_large_false_alarm_share_honest_step`) but detects the 30 s backdating at 0.0
+(`/clock/window_large_detection_share_backdate_30s`) and the 300 s backdating at 1.0
+(`/clock/window_large_detection_share_backdate_300s`). Limit: synthetic chains and unkeyed hashes, so this shows a
+property of the construction, not of any logger.

@@ -312,3 +312,19 @@ Falsifier: truncation_no_marker_labelled_crash_share above 0.05, or the with-mar
 below 0.95, or any torn final frame not labelled crash with a marker-aware verifier.
 
 Command: `cargo run --locked -q --release -- tailbench --seed 7 --chains 200 --len 16 --out results/1311-tailbench.json`
+
+## 2026-12-01T03:41:42Z clockbench proposal:3d9b587c412509b97238c2e37c005328ec6fbcc812c4dd88f1aee0e98230c2b7
+
+Hypothesis: on 200 honest seeded synthetic hash-chained logs of 16 records, each with one seeded backward clock step
+larger than the smaller tolerance window, a strict-monotonic timestamp verifier rejects every chain (false-alarm
+share 1.0) while a no-timestamp-check verifier rejects none (0.0). A tolerance window at least as large as the step
+rejects none of the honest chains but misses seeded backdating attacks whose shift is within the window. SIMULATED,
+model-free synthetic chains; unkeyed hashes.
+
+Pre-registered metric: `/clock/strict_false_alarm_share_honest`.
+Expected: 1.0 (expected_range 0.95 to 1.0).
+
+Falsifier: strict-monotonic false-alarm share on honest chains with a seeded backward step below 0.95, or a tolerance
+window at least as large as the step rejecting any honest chain.
+
+Command: `cargo run --locked -q --release -- clockbench --seed 7 --chains 200 --len 16 --out results/1313-clockbench.json`
