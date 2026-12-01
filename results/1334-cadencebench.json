@@ -1,0 +1,54 @@
+{
+  "cadence": {
+    "analytic_share_by_interval": {
+      "t120": 0.2,
+      "t15": 0.025,
+      "t30": 0.05,
+      "t60": 0.1
+    },
+    "cuts_removing_no_record_by_cell": {
+      "rate16_t120": 0,
+      "rate16_t15": 0,
+      "rate16_t30": 0,
+      "rate16_t60": 0,
+      "rate1_t120": 5,
+      "rate1_t15": 5,
+      "rate1_t30": 3,
+      "rate1_t60": 4,
+      "rate4_t120": 1,
+      "rate4_t15": 0,
+      "rate4_t30": 1,
+      "rate4_t60": 1
+    },
+    "undetected_share_rate16_t120": 0.201,
+    "undetected_share_rate16_t15": 0.024,
+    "undetected_share_rate16_t30": 0.052,
+    "undetected_share_rate16_t60": 0.0995,
+    "undetected_share_rate1_t120": 0.21002506265664161,
+    "undetected_share_rate1_t15": 0.03007518796992481,
+    "undetected_share_rate1_t30": 0.05408112168252378,
+    "undetected_share_rate1_t60": 0.10671342685370741,
+    "undetected_share_rate4_t120": 0.18109054527263632,
+    "undetected_share_rate4_t15": 0.0265,
+    "undetected_share_rate4_t30": 0.04752376188094047,
+    "undetected_share_rate4_t60": 0.10105052526263132
+  },
+  "chains": 2000,
+  "log_seconds": 600.0,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- cadencebench --seed 7 --chains 2000 --out results/1334-cadencebench.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:16:45Z",
+    "wall_s": 1.11725873
+  },
+  "seed": 7
+}

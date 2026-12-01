@@ -366,3 +366,14 @@ share 0.0 (`/localise/named_share_rewrite_anchored`), and the keyed HMAC verifie
 (`/localise/named_share_rewrite_keyed`). Untampered logs are never rejected
 (`/localise/false_reject_share_keyed`). Limit: synthetic records, and "named" depends on the
 reporting convention stated in `src/localisebench.rs`.
+
+## Checkpoint cadence benchmark (synthetic, model-free)
+
+`attestchain cadencebench --seed 7 --chains 2000 --out results/1334-cadencebench.json`
+draws seeded Poisson record arrivals over a 600 s log, emits a checkpoint every T seconds, and cuts the tail at a
+uniform seeded time. At rate 1 per second and T=60 the undetected share is 0.1067
+(`/cadence/undetected_share_rate1_t60`), inside the pre-registered 0.05 to 0.15 range and near the analytic 0.1.
+The second half of the hypothesis is refuted: at rate 4 per second and T=15 (same rate times interval) the share is
+0.0265 (`/cadence/undetected_share_rate4_t15`). The share follows the interval alone
+(rate 16 per second, T=60: 0.0995 at `/cadence/undetected_share_rate16_t60`). Limit: synthetic arrivals; cuts that
+remove no record are excluded and counted in the results file.

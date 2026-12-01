@@ -441,3 +441,18 @@ Falsifier: link-only named-k share above 0.05, recompute named-k share on flips 
 recomputed rewrites above 0.05, keyed named-k share on rewrites below 0.99, or any false reject on untampered logs.
 
 Command: `cargo run --locked -q --release -- localisebench --seed 7 --chains 200 --len 32 --out results/1332-localisebench.json`
+
+## 2026-12-01T05:16:29Z cadencebench proposal:8fcb48d5e4085c8e47f761e1d65caad3bfb64fbfffa0d9487b29358bbebcee83
+
+Hypothesis: on 2000 seeded synthetic Poisson record logs over 600 s (seed 7), with a checkpoint emitted every T seconds
+(checkpoint at kT covers records that arrived before kT, for kT < 600), a tail cut at a uniform seeded time that removes
+at least one record is fully undetected (no checkpoint covers any cut record) at a share between 0.05 and 0.15 at
+rate 1 per second and T=60, and the share depends on rate times interval rather than interval alone. SIMULATED, model-free.
+
+Pre-registered metric: `/cadence/undetected_share_rate1_t60`.
+Expected: about 0.10 (expected_range 0.05 to 0.15).
+
+Falsifier: share at rate 1, T=60 outside 0.05 to 0.15, or share at rate 4, T=15 differing from the rate 1, T=60 share
+by more than 0.03 (rate times interval held at 60 records).
+
+Command: `cargo run --locked -q --release -- cadencebench --seed 7 --chains 2000 --out results/1334-cadencebench.json`
