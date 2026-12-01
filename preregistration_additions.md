@@ -295,3 +295,20 @@ header-linked or manifest flagged share below 0.99, header-kept header-linked sh
 chain flagged.
 
 Command: `cargo run --locked -q --release -- segmentbench --seed 7 --chains 200 --segments 4 --seglen 8 --out results/1310-segmentbench.json`
+
+## 2026-12-01T03:35:03Z tailbench proposal:50a7d5e3db7e398fd85d799807fd54cca0f3713d5ae54e722f1ab8605b2f2e46
+
+Hypothesis: on 200 seeded synthetic hash-chained logs of 16 newline-framed records, a trim-then-verify verifier (drops an
+unterminated final frame, verifies the rest, labels crash, tamper or clean) labels every seeded clean truncation of 1 to
+4 records as clean when the log has no end marker (crash-labelled share 0.0 and tamper-labelled share 0.0). With an end
+marker record (count and head hash) it labels at least 0.95 of clean truncations as tamper while still labelling every
+torn final frame as crash. Truncation followed by a re-written marker is labelled clean in both modes. Untampered logs
+are labelled clean in both modes. SIMULATED, model-free synthetic logs; unkeyed hashes.
+
+Pre-registered metric: `/tail/truncation_no_marker_labelled_crash_share`.
+Expected: 0.0 (expected_range 0.0 to 0.05).
+
+Falsifier: truncation_no_marker_labelled_crash_share above 0.05, or the with-marker tamper-labelled share of truncations
+below 0.95, or any torn final frame not labelled crash with a marker-aware verifier.
+
+Command: `cargo run --locked -q --release -- tailbench --seed 7 --chains 200 --len 16 --out results/1311-tailbench.json`

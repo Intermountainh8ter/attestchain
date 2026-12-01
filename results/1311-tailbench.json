@@ -1,0 +1,150 @@
+{
+  "chains": 200,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- tailbench --seed 7 --chains 200 --len 16 --out results/1311-tailbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:35:16Z",
+    "wall_s": 0.071368704
+  },
+  "seed": 7,
+  "tail": {
+    "by_state_torn_final_frame_no_marker": {
+      "clean": 0,
+      "clean_share": 0.0,
+      "crash": 200,
+      "crash_share": 1.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "by_state_torn_final_frame_with_marker": {
+      "clean": 0,
+      "clean_share": 0.0,
+      "crash": 200,
+      "crash_share": 1.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "by_state_truncation_no_marker": {
+      "clean": 200,
+      "clean_share": 1.0,
+      "crash": 0,
+      "crash_share": 0.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "by_state_truncation_reanchored_no_marker": {
+      "clean": 200,
+      "clean_share": 1.0,
+      "crash": 0,
+      "crash_share": 0.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "by_state_truncation_reanchored_with_marker": {
+      "clean": 200,
+      "clean_share": 1.0,
+      "crash": 0,
+      "crash_share": 0.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "by_state_truncation_with_marker": {
+      "clean": 0,
+      "clean_share": 0.0,
+      "crash": 0,
+      "crash_share": 0.0,
+      "tamper": 200,
+      "tamper_ci95_exact": [
+        0.9817246596448637,
+        1.0
+      ],
+      "tamper_share": 1.0,
+      "trials": 200
+    },
+    "by_state_unchanged_no_marker": {
+      "clean": 200,
+      "clean_share": 1.0,
+      "crash": 0,
+      "crash_share": 0.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "by_state_unchanged_with_marker": {
+      "clean": 200,
+      "clean_share": 1.0,
+      "crash": 0,
+      "crash_share": 0.0,
+      "tamper": 0,
+      "tamper_ci95_exact": [
+        0.0,
+        0.018275340355136283
+      ],
+      "tamper_share": 0.0,
+      "trials": 200
+    },
+    "torn_final_frame_no_marker_labelled_clean_share": 0.0,
+    "torn_final_frame_no_marker_labelled_crash_share": 1.0,
+    "torn_final_frame_no_marker_labelled_tamper_share": 0.0,
+    "torn_final_frame_with_marker_labelled_clean_share": 0.0,
+    "torn_final_frame_with_marker_labelled_crash_share": 1.0,
+    "torn_final_frame_with_marker_labelled_tamper_share": 0.0,
+    "truncation_no_marker_labelled_clean_share": 1.0,
+    "truncation_no_marker_labelled_crash_share": 0.0,
+    "truncation_no_marker_labelled_tamper_share": 0.0,
+    "truncation_reanchored_no_marker_labelled_clean_share": 1.0,
+    "truncation_reanchored_no_marker_labelled_crash_share": 0.0,
+    "truncation_reanchored_no_marker_labelled_tamper_share": 0.0,
+    "truncation_reanchored_with_marker_labelled_clean_share": 1.0,
+    "truncation_reanchored_with_marker_labelled_crash_share": 0.0,
+    "truncation_reanchored_with_marker_labelled_tamper_share": 0.0,
+    "truncation_with_marker_labelled_clean_share": 0.0,
+    "truncation_with_marker_labelled_crash_share": 0.0,
+    "truncation_with_marker_labelled_tamper_share": 1.0,
+    "unchanged_no_marker_labelled_clean_share": 1.0,
+    "unchanged_no_marker_labelled_crash_share": 0.0,
+    "unchanged_no_marker_labelled_tamper_share": 0.0,
+    "unchanged_with_marker_labelled_clean_share": 1.0,
+    "unchanged_with_marker_labelled_crash_share": 0.0,
+    "unchanged_with_marker_labelled_tamper_share": 0.0
+  }
+}

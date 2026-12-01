@@ -255,3 +255,19 @@ Swapping two middle segments with headers kept is flagged by the tolerant header
 (`/segment/middle_swap_header_kept_header_tolerant_flagged_share`). No untampered chain is flagged (the `flagged` field
 under `/segment/clean_false_flag` is 0 for every verifier). Limit: synthetic logs with unkeyed hashes; the manifest is
 assumed to be held out of the attacker's reach.
+
+## Tail-state benchmark (synthetic, model-free)
+
+`attestchain tailbench --seed 7 --chains 200 --len 16 --out results/1311-tailbench.json`
+applies four tail states to a synthetic newline-framed hash-chained log (torn final frame, clean truncation of 1 to 4
+records, truncation followed by a re-written end marker, no change) and labels each with a trim-then-verify verifier
+that drops an unterminated final frame, verifies the rest and answers crash, tamper or clean. Without an end marker,
+clean truncation is labelled crash at 0.0 (`/tail/truncation_no_marker_labelled_crash_share`) and tamper at 0.0
+(`/tail/truncation_no_marker_labelled_tamper_share`); it is labelled clean at 1.0
+(`/tail/truncation_no_marker_labelled_clean_share`). With an end marker record (count and head hash), truncation is
+labelled tamper at 1.0 (`/tail/truncation_with_marker_labelled_tamper_share`) and a torn final frame is labelled crash
+at 1.0 (`/tail/torn_final_frame_with_marker_labelled_crash_share`). When the attacker re-writes the marker after
+truncating, the marker-aware verifier labels it clean at 1.0 (`/tail/truncation_reanchored_with_marker_labelled_clean_share`).
+Untampered logs are labelled clean at 1.0 in both modes (`/tail/unchanged_with_marker_labelled_clean_share`). Limit:
+synthetic logs with unkeyed hashes; the marker only helps if the attacker cannot re-write it, which needs a signature
+or an externally held count.

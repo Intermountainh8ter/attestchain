@@ -26,6 +26,7 @@ pub mod segmentbench;
 pub mod splicebench;
 pub mod replaybench;
 pub mod rewindbench;
+pub mod tailbench;
 pub mod tamper;
 pub mod truncsweep;
 pub mod verifierbench;
