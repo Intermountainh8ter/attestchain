@@ -20,6 +20,7 @@ pub mod dupbench;
 pub mod editbench;
 pub mod fieldbench;
 pub mod fleetlog;
+pub mod forgedbench;
 pub mod forksweep;
 pub mod http;
 pub mod keyedbench;

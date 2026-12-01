@@ -391,3 +391,14 @@ arms; the pre-registered claim that it differs by at most 0.03 under Poisson is 
 claim is also refuted: the standard deviation of uncovered records is 15.40 for the time policy under bursty arrivals
 (`/bursty/std_uncovered_time_policy`) against 87.06 for the count policy (`/bursty/std_uncovered_count_policy`).
 Limit: the burst period equals the time interval, so each 60 s window holds exactly one burst; synthetic arrivals only.
+
+## Stolen-key forgery benchmark (synthetic, model-free)
+
+`attestchain forgedbench --seed 7 --chains 2000 --len 32 --out results/1337-forgedbench.json`
+has a writer holding the HMAC key insert k forged records at a uniform seeded position of a 32-record log and re-tag
+every later link. A keyed verifier detects 0.0 at k=10 (`/forged/detected_share_k10_keyed`). A prefix anchor at
+index 16 detects 0.5125 (`/forged/detected_share_k10_prefix_anchor`), the same at k=1 and k=5, because only insertions
+at or before the anchor index change the anchored record. An exact (length, head) checkpoint from the honest log detects
+1.0 at k=10 (`/forged/detected_share_k10_checkpoint`). False-reject share on untampered logs is 0.0 for all three. The
+pre-registered range 0.40 to 0.57 held. Limit: synthetic logs, one uniform placement rule, and the checkpoint must come
+from outside the key holder's reach.

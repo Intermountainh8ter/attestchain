@@ -1,0 +1,72 @@
+{
+  "chains": 2000,
+  "forged": {
+    "anchor_index": 16,
+    "chains_tested": 2000,
+    "detected_interval_k10_checkpoint": [
+      0.998157260206594,
+      1.0
+    ],
+    "detected_interval_k10_keyed": [
+      0.0,
+      0.0018427397934059342
+    ],
+    "detected_interval_k10_prefix_anchor": [
+      0.4903390460931717,
+      0.5346242569931763
+    ],
+    "detected_interval_k1_checkpoint": [
+      0.998157260206594,
+      1.0
+    ],
+    "detected_interval_k1_keyed": [
+      0.0,
+      0.0018427397934059342
+    ],
+    "detected_interval_k1_prefix_anchor": [
+      0.4903390460931717,
+      0.5346242569931763
+    ],
+    "detected_interval_k5_checkpoint": [
+      0.998157260206594,
+      1.0
+    ],
+    "detected_interval_k5_keyed": [
+      0.0,
+      0.0018427397934059342
+    ],
+    "detected_interval_k5_prefix_anchor": [
+      0.4903390460931717,
+      0.5346242569931763
+    ],
+    "detected_share_k10_checkpoint": 1.0,
+    "detected_share_k10_keyed": 0.0,
+    "detected_share_k10_prefix_anchor": 0.5125,
+    "detected_share_k1_checkpoint": 1.0,
+    "detected_share_k1_keyed": 0.0,
+    "detected_share_k1_prefix_anchor": 0.5125,
+    "detected_share_k5_checkpoint": 1.0,
+    "detected_share_k5_keyed": 0.0,
+    "detected_share_k5_prefix_anchor": 0.5125,
+    "false_reject_share_checkpoint": 0.0,
+    "false_reject_share_keyed": 0.0,
+    "false_reject_share_prefix_anchor": 0.0
+  },
+  "len": 32,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- forgedbench --seed 7 --chains 2000 --len 32 --out results/1337-forgedbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:28:41Z",
+    "wall_s": 1.243398777
+  },
+  "seed": 7
+}

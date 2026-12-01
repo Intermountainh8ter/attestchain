@@ -474,3 +474,19 @@ Falsifier: time-policy share under bursty arrivals outside 0.08 to 0.16, or coun
 policy under bursty arrivals.
 
 Command: `cargo run --locked -q --release -- burstbench --seed 7 --chains 2000 --out results/1336-burstbench.json`
+
+## 2026-12-01T05:28:34Z forgedbench proposal:3d5d62e85bbdef8552ce19f184116f3c557ae8b6a7b406a7722a7d3f3e114f92
+
+Hypothesis: on 2000 seeded synthetic 32-record HMAC-tagged logs (seed 7), a writer holding the stolen key inserts k forged
+records at a uniform seeded position (0 to 32, 33 positions) and re-tags every later link. The keyed verifier detects 0.0
+at k=10; a prefix anchor at index 16 (hash held from the honest log) detects only insertions placed at or before the
+anchor index, so the detected share at k=10 lies between 0.40 and 0.57; an exact (length, head) checkpoint taken after
+the last honest record detects 1.0 at every k in {1, 5, 10}; false-reject share on untampered logs is 0.0. SIMULATED, model-free.
+
+Pre-registered metric: `/forged/detected_share_k10_prefix_anchor`.
+Expected: about 0.485 (expected_range 0.40 to 0.57).
+
+Falsifier: prefix-anchor share at k=10 outside 0.40 to 0.57, any detection by the keyed verifier, any miss by the exact
+checkpoint, or a false reject on untampered logs.
+
+Command: `cargo run --locked -q --release -- forgedbench --seed 7 --chains 2000 --len 32 --out results/1337-forgedbench.json`
