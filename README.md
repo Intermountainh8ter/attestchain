@@ -304,3 +304,16 @@ record's hash and every later link. A link-only verifier detects these at rate 0
 mutation detects them at rate 1.0 (`/rehash/detected_share_with_head_digest`). Untampered chains are rejected at
 rate 0.0 (`/rehash/false_reject_share_honest_with_head_digest`). Limit: synthetic unkeyed hashes, so this shows a
 property of the construction, not of any provider.
+
+## Redaction benchmark (synthetic, model-free)
+
+`attestchain redactbench --seed 7 --chains 200 --len 16 --out results/1317-redactbench.json`
+removes one seeded field from each of 3200 synthetic 6-field records (`/redaction/records`). A verifier hashing
+raw fields accepts a redacted record at share 0.0 (`/redaction/accepted_share_raw_fields`). A verifier hashing
+per-field commitments accepts at share 1.0 when the removed field's commitment is kept as a placeholder
+(`/redaction/accepted_share_commitment_with_placeholder`) and 0.0 when it is omitted
+(`/redaction/accepted_share_commitment_without_placeholder`). A placeholder swapped for a commitment of different
+content is accepted at 0.0 by a verifier that recomputes the record hash
+(`/redaction/accepted_share_swapped_placeholder_recomputing_verifier`) and at 1.0 by one that only checks retained
+fields (`/redaction/accepted_share_swapped_placeholder_retained_only_verifier`). Limit: synthetic records and
+unkeyed hashes, so this shows a property of the construction, not of any product.

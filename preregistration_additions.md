@@ -358,3 +358,20 @@ Falsifier: link-only detected share above 0.05 on self-rehashed mutations, or th
 than 0.95 of them, or any untampered chain rejected.
 
 Command: `cargo run --locked -q --release -- rehashbench --seed 7 --chains 200 --len 16 --out results/1316-rehashbench.json`
+
+## 2026-12-01T03:55:37Z redactbench proposal:618a35bbb0b60a1fbaf30e3c0bef82807d92ed53eda886eea09daeb2ce6458ac
+
+Hypothesis: on 200 seeded synthetic records with 6 fields each and one seeded field removed, a verifier hashing the raw
+fields rejects every redacted record (accepted share 0.0), a verifier hashing per-field commitments accepts every
+redacted record when the removed field's commitment is kept as a placeholder (accepted share 1.0), and rejects every
+one when the placeholder is omitted (accepted share 0.0). A commitment replaced by one of different content is
+accepted only if the verifier does not recompute commitments from retained fields; the bench reports that separately.
+SIMULATED, model-free synthetic records; unkeyed hashes.
+
+Pre-registered metric: `/redaction/accepted_share_commitment_with_placeholder`.
+Expected: 1.0 (expected_range 0.95 to 1.0); raw-field accepted share 0.0.
+
+Falsifier: commitment-with-placeholder accepted share below 0.95, or raw-field accepted share above 0.0, or
+placeholder-omitted accepted share above 0.0.
+
+Command: `cargo run --locked -q --release -- redactbench --seed 7 --chains 200 --len 16 --out results/1317-redactbench.json`

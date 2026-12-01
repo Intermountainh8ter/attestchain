@@ -1,0 +1,31 @@
+{
+  "chains": 200,
+  "fields": 6,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- redactbench --seed 7 --chains 200 --len 16 --out results/1317-redactbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:56:12Z",
+    "wall_s": 0.126883542
+  },
+  "redaction": {
+    "accepted_share_commitment_with_placeholder": 1.0,
+    "accepted_share_commitment_without_placeholder": 0.0,
+    "accepted_share_raw_fields": 0.0,
+    "accepted_share_swapped_placeholder_recomputing_verifier": 0.0,
+    "accepted_share_swapped_placeholder_retained_only_verifier": 1.0,
+    "honest_accepted_share_commitment": 1.0,
+    "honest_accepted_share_raw_fields": 1.0,
+    "records": 3200
+  },
+  "seed": 7
+}

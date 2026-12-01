@@ -26,6 +26,7 @@ pub mod clockbench;
 pub mod segmentbench;
 pub mod splicebench;
 pub mod replaybench;
+pub mod redactbench;
 pub mod rehashbench;
 pub mod reorderbench;
 pub mod rewindbench;
