@@ -19,6 +19,7 @@ pub mod fieldbench;
 pub mod fleetlog;
 pub mod forksweep;
 pub mod http;
+pub mod keyedbench;
 pub mod logcost;
 pub mod middlebench;
 pub mod outagesweep;

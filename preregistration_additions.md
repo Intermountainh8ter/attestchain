@@ -391,3 +391,19 @@ Falsifier: link-only accepts less than 1.0 of relinked-and-renumbered duplicates
 than 0.0 of them, or any verifier rejects an honest chain.
 
 Command: `cargo run --locked -q --release -- dupbench --seed 7 --chains 200 --len 16 --out results/1318-dupbench.json`
+
+## 2026-12-01T04:06:32Z keyedbench proposal:58cdcb0978ad353e94c000cc67f07e4e0ae32ce4263c85bdbf4b087ced125ebe
+
+Hypothesis: on 200 seeded synthetic chains of 32 records (seed 7), after a payload rewrite at a seeded position with all
+later links recomputed by a writer without the key, a plain link-only verifier detects share 0.0, a keyed verifier
+(HMAC-SHA256 built on sha2) detects share 1.0, and an anchor verifier detects share 1.0 when its anchor is at or after
+the rewritten position and 0.0 when the anchor predates it; no untampered chain is rejected by any verifier.
+SIMULATED, model-free synthetic records.
+
+Pre-registered metric: `/suffix_rewrite/detected_share_linkonly`.
+Expected: link-only detected share equals 0.0 (expected_range 0.0 to 0.05); keyed detected share at least 0.99.
+
+Falsifier: link-only detected share above 0.05, keyed detected share below 0.99, an anchor verifier with anchor after the
+rewrite position detecting below 0.99 or one with an earlier anchor detecting above 0.05, or any untampered chain rejected.
+
+Command: `cargo run --locked -q --release -- keyedbench --seed 7 --chains 200 --len 32 --out results/1320-keyedbench.json`

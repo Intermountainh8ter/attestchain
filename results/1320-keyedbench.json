@@ -1,0 +1,47 @@
+{
+  "chains": 200,
+  "len": 32,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- keyedbench --seed 7 --chains 200 --len 32 --out results/1320-keyedbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T04:07:27Z",
+    "wall_s": 0.061313425
+  },
+  "seed": 7,
+  "suffix_rewrite": {
+    "chains_tested": 200,
+    "detected_interval_anchor_at_or_after": [
+      0.9817246596448612,
+      1.0
+    ],
+    "detected_interval_anchor_before": [
+      0.0,
+      0.018275340355136283
+    ],
+    "detected_interval_keyed": [
+      0.9817246596448612,
+      1.0
+    ],
+    "detected_interval_linkonly": [
+      0.0,
+      0.018275340355136283
+    ],
+    "detected_share_anchor_at_or_after": 1.0,
+    "detected_share_anchor_before": 0.0,
+    "detected_share_keyed": 1.0,
+    "detected_share_linkonly": 0.0,
+    "false_reject_share_anchor_at_or_after": 0.0,
+    "false_reject_share_anchor_before": 0.0,
+    "false_reject_share_keyed": 0.0,
+    "false_reject_share_linkonly": 0.0
+  }
+}

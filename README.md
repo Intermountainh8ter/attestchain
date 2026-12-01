@@ -329,3 +329,13 @@ contiguity check (`/duplicate/accepted_share_relinked_contiguity`); a payload-un
 accepts it at rate 0.0 (`/duplicate/accepted_share_relinked_payload_unique`), with a false-reject
 rate of 0.0 on honest chains (`/duplicate/false_reject_share_payload_unique`). Limit: synthetic
 payloads are unique by construction, so uniqueness is only usable where real records cannot legitimately repeat.
+
+## Keyed suffix-rewrite benchmark (synthetic, model-free)
+
+`attestchain keyedbench --seed 7 --chains 200 --len 32 --out results/1320-keyedbench.json`
+rewrites one seeded record's payload and recomputes every later link, as a writer without the key would. A plain
+link-only verifier detects share 0.0 (`/suffix_rewrite/detected_share_linkonly`). A keyed verifier (HMAC-SHA256) detects
+share 1.0 (`/suffix_rewrite/detected_share_keyed`). An anchor verifier detects share 1.0 when its anchor is at or after
+the rewritten position (`/suffix_rewrite/detected_share_anchor_at_or_after`) and 0.0 when the anchor predates it
+(`/suffix_rewrite/detected_share_anchor_before`). No untampered chain was rejected
+(`/suffix_rewrite/false_reject_share_keyed` is 0.0). Limit: synthetic chains, and the writer is assumed never to hold the key.
