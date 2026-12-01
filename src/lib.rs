@@ -21,6 +21,7 @@ pub mod http;
 pub mod logcost;
 pub mod outagesweep;
 pub mod refillsweep;
+pub mod splicebench;
 pub mod replaybench;
 pub mod tamper;
 pub mod truncsweep;

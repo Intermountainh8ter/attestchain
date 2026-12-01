@@ -199,3 +199,16 @@ and 1.0 by recompute; downstream-rewrite is rejected at 0.0 by both without a ch
 (`/verifier/recompute_with_checkpoint/downstream_rewrite/rejected_share`). The recompute verifier also rejects
 own-hash-rewrite at 0.0 on the final record, so the pre-registered 1.0 for it was wrong too. No clean chain is
 rejected. Limit: synthetic chains and a single payload edit; shows the construction, not any provider.
+
+## Cross-chain splice benchmark (synthetic, model-free)
+
+`attestchain splicebench --seed 7 --chains 200 --len 16 --out results/1306-splicebench.json`
+splices entries from a second valid synthetic chain into a first, with the hash rule either excluding or including a
+chain id. A recompute verifier rejects an interior cross-chain entry insertion (neighbours re-linked) at rate 0.0
+(`/splice/chain_id_outside_hash/cross_chain_entry/rejected_share`) with the chain id outside the hash and 1.0
+(`/splice/chain_id_inside_hash/cross_chain_entry/rejected_share`) inside. Tail append is rejected at 0.0
+(`/splice/chain_id_outside_hash/tail_append/rejected_share`) and 1.0
+(`/splice/chain_id_inside_hash/tail_append/rejected_share`). An adaptive attacker who recomputes with the victim chain
+id is rejected at 0.0 in both variants (`/splice/chain_id_inside_hash/cross_chain_entry_adaptive/rejected_share`), so
+the chain id helps only against copied entries when hashes are keyed or signed. Limit: synthetic chains with unkeyed
+hashes, not any provider's log.

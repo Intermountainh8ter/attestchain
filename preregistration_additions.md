@@ -226,3 +226,20 @@ Falsifier: stored-link-only rejected share on own-hash-rewrite above 0.2, recomp
 own-hash-rewrite, or any untampered chain rejected by either verifier.
 
 Command: `cargo run --locked -q --release -- verifierbench --seed 7 --chains 200 --len 16 --out results/1305-verifierbench.json`
+
+## 2026-12-01T03:00:07Z splicebench proposal:459e8c3362882300fe82fdf6260d500e0cfcbd8a1e755077c395abdb1d1dcae2
+
+Hypothesis: with the chain id outside the hashed canonical bytes, a recompute verifier rejects 0.0 of cross-chain
+single-entry insertions whose neighbours are re-linked (spliced entry copied from a second valid chain, keeping its
+own chain-id field; every downstream hash rewritten by the public rule); with the chain id inside the hashed bytes it
+rejects at least 0.99; untampered chains are never rejected in either variant. 200 seeded synthetic chains of length
+16, interior insertion position. Also reported (no prediction beyond the above): tail append of 1 to 3 entries from a
+second chain, verbatim same-position replay, and an adaptive attacker who recomputes with the victim chain id.
+SIMULATED, model-free synthetic chains; hashes are unkeyed.
+
+Pre-registered metric: `/splice/chain_id_outside_hash/cross_chain_entry/rejected_share`.
+Expected: 0.0 (expected_range 0.0 to 0.05) for chain id outside the hash; at least 0.99 inside.
+
+Falsifier: outside-hash cross_chain_entry rejected share above 0.05, inside-hash share below 0.99, or any untampered chain rejected.
+
+Command: `cargo run --locked -q --release -- splicebench --seed 7 --chains 200 --len 16 --out results/1306-splicebench.json`

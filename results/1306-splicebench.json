@@ -1,0 +1,116 @@
+{
+  "chains": 200,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- splicebench --seed 7 --chains 200 --len 16 --out results/1306-splicebench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:00:20Z",
+    "wall_s": 0.087393233
+  },
+  "seed": 7,
+  "splice": {
+    "chain_id_inside_hash": {
+      "clean_false_reject": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "cross_chain_entry": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "cross_chain_entry_adaptive": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "tail_append": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "verbatim_replay": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "chain_id_outside_hash": {
+      "clean_false_reject": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "cross_chain_entry": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "cross_chain_entry_adaptive": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "tail_append": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "verbatim_replay": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    }
+  }
+}
