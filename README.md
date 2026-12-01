@@ -177,3 +177,12 @@ synthetic records. Appending costs 1 hash per record in both a single global cha
 root. Auditing one agent costs 65536 hashes in the global chain against 75 per-agent at 1024 agents, a ratio of
 873.8133333333334 (`/overhead/audit_hash_ratio_at_max_n`), strictly increasing with agent count
 (`/overhead/ratio_strictly_increasing`). Limit: this counts hash calls, not wall time, and models no provider.
+
+## Field mutation benchmark (synthetic, model-free)
+
+`attestchain fieldbench --seed 7 --trials 200 --out results/1303-fieldbench.json` mutates one byte of one quote field in
+seeded synthetic bundles and runs the real `verify_chain`. The five bound fields (policy hash, measurement, input digest,
+output digest, nonce) are rejected at rate 1.0 (`/fields/bound_field_reject_rate`); the two unbound fields (vendor tag,
+cert_chain bytes) are accepted as PendingCertChain at rate 1.0 (`/fields/unbound_field_accept_share`), so 5 of 7 quote
+fields are covered until the cert-chain verifier lands. Clean bundles are never rejected
+(`/fields/clean_false_reject_rate`). Limit: synthetic bundles with hash tags, not vendor quotes.

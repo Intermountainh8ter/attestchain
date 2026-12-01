@@ -195,3 +195,17 @@ Falsifier: ratio at N=1024 outside 850 to 900, ratio not strictly increasing acr
 verification, or append hashes per record differing from 1 in either design.
 
 Command: `cargo run --locked -q --release -- fleetlog --seed 7 --records 64 --max-agents 1024 --out results/1028-fleetlog.json`
+
+## 2026-12-01T02:46:31Z fieldbench proposal:9494497acae91ed72cd68d3cc4e4812121c3f920521e97dadc5e9fd91e669775
+
+Hypothesis: against the implemented verify_chain, single-byte mutations of the bound quote fields (policy hash,
+measurement, input digest, output digest, nonce) are rejected as Broken at rate 1.0 each, while mutations of the unbound
+fields (vendor tag, cert_chain bytes) are accepted as PendingCertChain at rate 1.0, so 5 of 7 mutated quote fields are
+rejected until the cert-chain verifier lands. SIMULATED, model-free synthetic bundles.
+
+Pre-registered metric: `/fields/unbound_field_accept_share`.
+Expected: equals 1.0 (expected_range 0.95 to 1.0); bound-field reject rate 1.0.
+
+Falsifier: any single-byte mutation of a bound field accepted as PendingCertChain, or unbound-field accept share below 0.95.
+
+Command: `cargo run --locked -q --release -- fieldbench --seed 7 --trials 200 --out results/1303-fieldbench.json`
