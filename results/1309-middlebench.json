@@ -1,0 +1,147 @@
+{
+  "chains": 200,
+  "len": 16,
+  "middle_delete": {
+    "by_attacker_recomputed": {
+      "chain_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "external_count": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "sequence_gap": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_attacker_recomputed_no_renumber": {
+      "chain_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "external_count": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "sequence_gap": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      }
+    },
+    "by_attacker_stale": {
+      "chain_only": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "external_count": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "sequence_gap": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      }
+    },
+    "clean_false_flag": {
+      "chain_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "external_count": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "sequence_gap": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "recomputed_chain_only_flagged_share": 0.0,
+    "recomputed_external_count_flagged_share": 1.0,
+    "recomputed_no_renumber_chain_only_flagged_share": 0.0,
+    "recomputed_no_renumber_external_count_flagged_share": 1.0,
+    "recomputed_no_renumber_sequence_gap_flagged_share": 1.0,
+    "recomputed_sequence_gap_flagged_share": 0.0,
+    "stale_chain_only_flagged_share": 1.0,
+    "stale_external_count_flagged_share": 1.0,
+    "stale_sequence_gap_flagged_share": 1.0
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- middlebench --seed 7 --chains 200 --len 16 --out results/1309-middlebench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:26:36Z",
+    "wall_s": 0.05148572
+  },
+  "seed": 7
+}

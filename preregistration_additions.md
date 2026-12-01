@@ -261,3 +261,19 @@ Falsifier: latest-anchor-only accepted share below 0.99, history accepted share 
 or any untampered chain rejected by either verifier.
 
 Command: `cargo run --locked -q --release -- rewindbench --seed 7 --chains 200 --len 16 --out results/1307-rewindbench.json`
+
+## 2026-12-01T03:20:00Z middlebench proposal:7fcd471d3e386fbcf5392dbf04517fbffca7cf4b7ca53e17a9f7673a370879cc
+
+Hypothesis: on 200 seeded synthetic chains of length 16, with k=1 to 4 middle records deleted, when the attacker
+recomputes links and renumbers the remaining records, a chain-only verifier and a sequence-gap verifier flag none
+(flagged share 0.0) while a verifier that checks an externally held entry count flags all (1.0). With stale links the
+chain-only verifier flags all (1.0). With links recomputed but no renumbering the sequence-gap verifier flags all
+(1.0). No untampered chain is flagged by any verifier. SIMULATED, model-free synthetic chains; hashes are unkeyed.
+
+Pre-registered metric: `/middle_delete/recomputed_chain_only_flagged_share` (links recomputed and renumbered attacker).
+Expected: 0.0 (expected_range 0.0 to 0.01).
+
+Falsifier: chain-only flagged share above 0.01 under recomputed links, external-count flagged share below 0.99,
+stale-link chain-only flagged share below 0.99, or any untampered chain flagged.
+
+Command: `cargo run --locked -q --release -- middlebench --seed 7 --chains 200 --len 16 --out results/1309-middlebench.json`

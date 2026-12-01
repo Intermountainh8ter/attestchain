@@ -226,3 +226,16 @@ When the rewind is followed by enough appends to exceed the old count, both coun
 at 1.0 (`/rewind/scenarios/exceeds_old_count/seen_count_to_head_map/accepted_share`). No untampered chain is rejected
 (the `accepted` field under `/rewind/clean_false_reject` counts rejections, 0 in every verifier). Limit: synthetic
 logs, unkeyed anchors, and the verifier must have seen the earlier anchors.
+
+## Middle-deletion benchmark (synthetic, model-free)
+
+`attestchain middlebench --seed 7 --chains 200 --len 16 --out results/1309-middlebench.json`
+deletes 1 to 4 interior records from a synthetic hash-chained log whose records carry a hashed sequence number, under
+three attackers. With stale links, a chain-only verifier flags 1.0 (`/middle_delete/stale_chain_only_flagged_share`).
+When the attacker recomputes the links and renumbers the rest, chain-only flags 0.0
+(`/middle_delete/recomputed_chain_only_flagged_share`) and a sequence-gap verifier flags 0.0
+(`/middle_delete/recomputed_sequence_gap_flagged_share`), while a verifier that checks an externally held entry count
+flags 1.0 (`/middle_delete/recomputed_external_count_flagged_share`). With links recomputed but no renumbering, the
+sequence-gap verifier flags 1.0 (`/middle_delete/recomputed_no_renumber_sequence_gap_flagged_share`). No untampered
+chain is flagged (the `flagged` field under `/middle_delete/clean_false_flag` is 0 for every verifier). Limit:
+synthetic logs with unkeyed hashes; a keyed or signed chain changes what the attacker can recompute.
