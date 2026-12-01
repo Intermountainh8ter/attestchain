@@ -1,0 +1,143 @@
+{
+  "chains": 200,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- rewindbench --seed 7 --chains 200 --len 16 --out results/1307-rewindbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:13:53Z",
+    "wall_s": 0.104286442
+  },
+  "rewind": {
+    "clean_false_reject": {
+      "count_monotonic": {
+        "accepted": 0,
+        "accepted_share": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "trials": 200
+      },
+      "latest_anchor_only": {
+        "accepted": 0,
+        "accepted_share": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "trials": 200
+      },
+      "seen_count_to_head_map": {
+        "accepted": 0,
+        "accepted_share": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "trials": 200
+      }
+    },
+    "count_monotonic_accepted_share": 0.19,
+    "latest_anchor_only_accepted_share": 1.0,
+    "scenarios": {
+      "back_to_old_count": {
+        "count_monotonic": {
+          "accepted": 200,
+          "accepted_share": 1.0,
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "trials": 200
+        },
+        "latest_anchor_only": {
+          "accepted": 200,
+          "accepted_share": 1.0,
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "trials": 200
+        },
+        "seen_count_to_head_map": {
+          "accepted": 0,
+          "accepted_share": 0.0,
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "trials": 200
+        }
+      },
+      "below_count_one_append": {
+        "count_monotonic": {
+          "accepted": 38,
+          "accepted_share": 0.19,
+          "ci95_exact": [
+            0.13810312537283953,
+            0.2513315186237445
+          ],
+          "trials": 200
+        },
+        "latest_anchor_only": {
+          "accepted": 200,
+          "accepted_share": 1.0,
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "trials": 200
+        },
+        "seen_count_to_head_map": {
+          "accepted": 0,
+          "accepted_share": 0.0,
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "trials": 200
+        }
+      },
+      "exceeds_old_count": {
+        "count_monotonic": {
+          "accepted": 200,
+          "accepted_share": 1.0,
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "trials": 200
+        },
+        "latest_anchor_only": {
+          "accepted": 200,
+          "accepted_share": 1.0,
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "trials": 200
+        },
+        "seen_count_to_head_map": {
+          "accepted": 200,
+          "accepted_share": 1.0,
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "trials": 200
+        }
+      }
+    },
+    "seen_count_to_head_map_accepted_share": 0.0
+  },
+  "seed": 7
+}

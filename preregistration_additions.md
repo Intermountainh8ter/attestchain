@@ -243,3 +243,21 @@ Expected: 0.0 (expected_range 0.0 to 0.05) for chain id outside the hash; at lea
 Falsifier: outside-hash cross_chain_entry rejected share above 0.05, inside-hash share below 0.99, or any untampered chain rejected.
 
 Command: `cargo run --locked -q --release -- splicebench --seed 7 --chains 200 --len 16 --out results/1306-splicebench.json`
+
+## 2026-12-01T03:05:00Z rewindbench proposal:5ecbf4fb0fa62fa325df3b23babedda904ab63fadecde6e9b5793354a7cefd5f
+
+Hypothesis: on 200 seeded synthetic chains of length 16, with a rewind of 1 to 4 records followed by one honest
+append and a fresh anchor (count, head hash, tag) over the shortened chain, a latest-anchor-only verifier accepts
+every rewind (accepted share 1.0). A history verifier that also compares the new anchor against previously seen
+anchors rejects every such rewind (accepted share 0.0; two variants reported: count-monotonic, and seen-count-to-head
+map). No untampered chain is rejected by any verifier. Reported separately, no prediction beyond that: a rewind
+followed by enough honest appends to exceed the old count (count-monotonic and map verifiers are expected to accept).
+SIMULATED, model-free synthetic chains; the anchor tag is an unkeyed hash standing in for a signature.
+
+Pre-registered metric: `/rewind/latest_anchor_only_accepted_share`.
+Expected: at least 0.99 (expected 1.0, expected_range 0.99 to 1.0); history-monotonic at most 0.01 on below-count rewinds.
+
+Falsifier: latest-anchor-only accepted share below 0.99, history accepted share above 0.01 on below-count rewinds,
+or any untampered chain rejected by either verifier.
+
+Command: `cargo run --locked -q --release -- rewindbench --seed 7 --chains 200 --len 16 --out results/1307-rewindbench.json`

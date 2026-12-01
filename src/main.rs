@@ -192,6 +192,17 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free rewind (truncate, append, re-anchor) benchmark (synthetic chains).
+    Rewindbench {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        chains: usize,
+        #[arg(long)]
+        len: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free cross-chain splice benchmark (synthetic chains).
     Splicebench {
         #[arg(long)]
@@ -412,6 +423,23 @@ fn main() -> anyhow::Result<()> {
             if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
             std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
             println!("{}", serde_json::to_string_pretty(&v["verifier"])?);
+        }
+        Cmd::Rewindbench { seed, chains, len, out } => {
+            let started = std::time::SystemTime::now();
+            let t0 = std::time::Instant::now();
+            let mut v = attestchain::rewindbench::run(seed, chains, len);
+            let ts = started.duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            v["provenance"] = serde_json::json!({
+                "started_at": attestchain::fieldbench::iso_utc(ts),
+                "seeds": [seed],
+                "command": format!("cargo run --locked -q --release -- rewindbench --seed {seed} --chains {chains} --len {len} --out results/1307-rewindbench.json"),
+                "hardware": format!("{} {} (cpu only)", std::env::consts::OS, std::env::consts::ARCH),
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic:seeded", "license": "MIT (generated, no external data)"}],
+            });
+            if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
+            println!("{}", serde_json::to_string_pretty(&v["rewind"])?);
         }
         Cmd::Splicebench { seed, chains, len, out } => {
             let started = std::time::SystemTime::now();

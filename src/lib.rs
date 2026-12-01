@@ -23,6 +23,7 @@ pub mod outagesweep;
 pub mod refillsweep;
 pub mod splicebench;
 pub mod replaybench;
+pub mod rewindbench;
 pub mod tamper;
 pub mod truncsweep;
 pub mod verifierbench;

@@ -212,3 +212,17 @@ chain id. A recompute verifier rejects an interior cross-chain entry insertion (
 id is rejected at 0.0 in both variants (`/splice/chain_id_inside_hash/cross_chain_entry_adaptive/rejected_share`), so
 the chain id helps only against copied entries when hashes are keyed or signed. Limit: synthetic chains with unkeyed
 hashes, not any provider's log.
+
+## Rewind (truncate, append, re-anchor) benchmark (synthetic, model-free)
+
+`attestchain rewindbench --seed 7 --chains 200 --len 16 --out results/1307-rewindbench.json`
+truncates 1 to 4 records from a synthetic hash-chained log, appends one honest record and issues a fresh anchor
+(count, head hash, unkeyed tag) over the shortened chain. A latest-anchor-only verifier accepts these at rate 1.0
+(`/rewind/latest_anchor_only_accepted_share`). A verifier that keeps a map of previously seen anchors (count to head)
+accepts 0.0 (`/rewind/seen_count_to_head_map_accepted_share`). A count-only monotonic verifier accepts 0.19
+(`/rewind/count_monotonic_accepted_share`): a rewind of one record plus one append returns to the old count, which a
+count-only check does not flag, so the pre-registered "count monotonic rejects all" was too strong for that variant.
+When the rewind is followed by enough appends to exceed the old count, both count-monotonic and the seen map accept
+at 1.0 (`/rewind/scenarios/exceeds_old_count/seen_count_to_head_map/accepted_share`). No untampered chain is rejected
+(the `accepted` field under `/rewind/clean_false_reject` counts rejections, 0 in every verifier). Limit: synthetic
+logs, unkeyed anchors, and the verifier must have seen the earlier anchors.
