@@ -407,3 +407,19 @@ Falsifier: link-only detected share above 0.05, keyed detected share below 0.99,
 rewrite position detecting below 0.99 or one with an earlier anchor detecting above 0.05, or any untampered chain rejected.
 
 Command: `cargo run --locked -q --release -- keyedbench --seed 7 --chains 200 --len 32 --out results/1320-keyedbench.json`
+
+## 2026-12-01T04:10:59Z editbench proposal:7d5f77a0966837e42373d76312de1bdad5764cb2815cb8423a6c10457d84e717
+
+Hypothesis: on 200 seeded synthetic hash-chained logs of 16 records (seed 7), a payload edit with no hash recomputation
+is detected by a successor-link-only verifier (record i's recomputed hash must equal record i+1's prev) at share 1.0 for
+positions 0 to 14 and share 0.0 for the final position (15); adding a pinned head digest raises the final-position share
+to 1.0; a recompute-own-hash verifier detects every position at share 1.0; no untampered log is rejected by any of the three.
+SIMULATED, model-free synthetic records.
+
+Pre-registered metric: `/position/detected_share_linkonly_last`.
+Expected: 0.0 (expected_range 0.0 to 0.05).
+
+Falsifier: detected_share_linkonly_last above 0.05, any interior position below 1.0 for the link-only verifier, the anchored
+final-position share below 1.0, or any false reject on untampered logs.
+
+Command: `cargo run --locked -q --release -- editbench --seed 7 --chains 200 --len 16 --out results/1321-editbench.json`

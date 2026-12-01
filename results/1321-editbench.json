@@ -1,0 +1,83 @@
+{
+  "chains": 200,
+  "len": 16,
+  "position": {
+    "chains_tested": 200,
+    "detected_share_anchored_by_position": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "detected_share_anchored_last": 1.0,
+    "detected_share_linkonly_by_position": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0
+    ],
+    "detected_share_linkonly_last": 0.0,
+    "detected_share_recompute_by_position": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "detected_share_recompute_last": 1.0,
+    "false_reject_share_anchored": 0.0,
+    "false_reject_share_linkonly": 0.0,
+    "false_reject_share_recompute": 0.0
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- editbench --seed 7 --chains 200 --len 16 --out results/1321-editbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T04:11:29Z",
+    "wall_s": 0.104828755
+  },
+  "seed": 7
+}

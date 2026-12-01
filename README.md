@@ -339,3 +339,15 @@ share 1.0 (`/suffix_rewrite/detected_share_keyed`). An anchor verifier detects s
 the rewritten position (`/suffix_rewrite/detected_share_anchor_at_or_after`) and 0.0 when the anchor predates it
 (`/suffix_rewrite/detected_share_anchor_before`). No untampered chain was rejected
 (`/suffix_rewrite/false_reject_share_keyed` is 0.0). Limit: synthetic chains, and the writer is assumed never to hold the key.
+
+## Payload edit by position benchmark (synthetic, model-free)
+
+`attestchain editbench --seed 7 --chains 200 --len 16 --out results/1321-editbench.json`
+edits one record's payload at every position of seeded synthetic hash-chained logs without recomputing any hash.
+A successor-link-only verifier detects the final-position edit at share 0.0
+(`/position/detected_share_linkonly_last`); adding a pinned head digest raises it to 1.0
+(`/position/detected_share_anchored_last`), and a recompute-own-hash verifier detects it at 1.0
+(`/position/detected_share_recompute_last`). Interior positions are detected at 1.0 by the link-only verifier
+(`/position/detected_share_linkonly_by_position`), and the false-reject share on untampered logs is 0.0
+(`/position/false_reject_share_linkonly`). Limit: the logs are synthetic, so this shows a property of the construction,
+not of any provider.
