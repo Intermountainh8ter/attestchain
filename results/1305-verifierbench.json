@@ -1,0 +1,298 @@
+{
+  "chains": 200,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- verifierbench --seed 7 --chains 200 --len 16 --out results/1305-verifierbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T02:55:19Z",
+    "wall_s": 0.107033416
+  },
+  "seed": 7,
+  "verifier": {
+    "recompute": {
+      "clean_false_reject": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "downstream_rewrite": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "edit_only": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "own_hash_rewrite": {
+        "ci95_exact": [
+          0.8975381686916755,
+          0.9686160461065165
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "rejected": 188,
+        "rejected_share": 0.94,
+        "trials": 200
+      }
+    },
+    "recompute_with_checkpoint": {
+      "clean_false_reject": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "downstream_rewrite": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "edit_only": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      },
+      "own_hash_rewrite": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "stored_link_only": {
+      "clean_false_reject": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "downstream_rewrite": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "edit_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "own_hash_rewrite": {
+        "ci95_exact": [
+          0.8975381686916755,
+          0.9686160461065165
+        ],
+        "final_record": {
+          "ci95_exact": [
+            0.0,
+            0.018275340355136283
+          ],
+          "rejected": 0,
+          "rejected_share": 0.0,
+          "trials": 200
+        },
+        "mid_chain": {
+          "ci95_exact": [
+            0.9817246596448637,
+            1.0
+          ],
+          "rejected": 200,
+          "rejected_share": 1.0,
+          "trials": 200
+        },
+        "rejected": 188,
+        "rejected_share": 0.94,
+        "trials": 200
+      }
+    }
+  }
+}

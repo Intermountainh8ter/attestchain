@@ -209,3 +209,20 @@ Expected: equals 1.0 (expected_range 0.95 to 1.0); bound-field reject rate 1.0.
 Falsifier: any single-byte mutation of a bound field accepted as PendingCertChain, or unbound-field accept share below 0.95.
 
 Command: `cargo run --locked -q --release -- fieldbench --seed 7 --trials 200 --out results/1303-fieldbench.json`
+
+## 2026-12-01T02:55:07Z verifierbench proposal:0ac90e7088bdc0a025d8de54163c6d11f268c3914548e20915f7793a9936bfed
+
+Hypothesis: on 200 seeded synthetic SHA-256 chains of length 16 with one mutated record each, a stored-link-only
+verifier (checks seq and prev against the prior stored hash, never recomputes) rejects own-hash-rewrite mutations at
+share at most 0.2 for mid-chain records and 0.0 for the final record; a recompute verifier rejects edit-only and
+own-hash-rewrite at 1.0; downstream-rewrite is rejected at 0.0 by both without an external checkpoint; no untampered
+chain is rejected. SIMULATED, model-free synthetic chains. Positions: one uniform-random, one mid-chain (1..len-2) and
+the final record per chain per attack.
+
+Pre-registered metric: `/verifier/stored_link_only/own_hash_rewrite/rejected_share`.
+Expected: at most 0.2 (expected_range 0.0 to 0.2).
+
+Falsifier: stored-link-only rejected share on own-hash-rewrite above 0.2, recompute verifier below 1.0 on
+own-hash-rewrite, or any untampered chain rejected by either verifier.
+
+Command: `cargo run --locked -q --release -- verifierbench --seed 7 --chains 200 --len 16 --out results/1305-verifierbench.json`

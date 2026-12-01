@@ -24,6 +24,7 @@ pub mod refillsweep;
 pub mod replaybench;
 pub mod tamper;
 pub mod truncsweep;
+pub mod verifierbench;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};

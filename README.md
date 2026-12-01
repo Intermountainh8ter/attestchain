@@ -186,3 +186,16 @@ output digest, nonce) are rejected at rate 1.0 (`/fields/bound_field_reject_rate
 cert_chain bytes) are accepted as PendingCertChain at rate 1.0 (`/fields/unbound_field_accept_share`), so 5 of 7 quote
 fields are covered until the cert-chain verifier lands. Clean bundles are never rejected
 (`/fields/clean_false_reject_rate`). Limit: synthetic bundles with hash tags, not vendor quotes.
+
+## Verifier variant benchmark (synthetic, model-free)
+
+`attestchain verifierbench --seed 7 --chains 200 --len 16 --out results/1305-verifierbench.json`
+compares a stored-link-only verifier (seq and `prev` against the prior stored hash) with a recompute verifier
+(re-derives each hash) on seeded synthetic chains, one mutated record per chain. Pre-registered expectation
+(own-hash-rewrite rejected share at most 0.2 for stored-link-only) is falsified: that share is 0.94
+(`/verifier/stored_link_only/own_hash_rewrite/rejected_share`), 1.0 for mid-chain records and 0.0 for the final
+record, because the next row's `prev` exposes a rewritten hash. Edit-only is rejected at 0.0 by stored-link-only
+and 1.0 by recompute; downstream-rewrite is rejected at 0.0 by both without a checkpoint and 1.0 with one
+(`/verifier/recompute_with_checkpoint/downstream_rewrite/rejected_share`). The recompute verifier also rejects
+own-hash-rewrite at 0.0 on the final record, so the pre-registered 1.0 for it was wrong too. No clean chain is
+rejected. Limit: synthetic chains and a single payload edit; shows the construction, not any provider.
