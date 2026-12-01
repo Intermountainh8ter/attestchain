@@ -1,0 +1,229 @@
+{
+  "chains": 200,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- segmentbench --seed 7 --chains 200 --segments 4 --seglen 8 --out results/1310-segmentbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:30:56Z",
+    "wall_s": 0.16212206
+  },
+  "seed": 7,
+  "seglen": 8,
+  "segment": {
+    "by_scenario_middle_drop_header_kept": {
+      "header_strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "header_tolerant": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "manifest": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "per_file": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_scenario_middle_drop_stripped_header": {
+      "header_strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "header_tolerant": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "manifest": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "per_file": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_scenario_middle_swap_header_kept": {
+      "header_strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "header_tolerant": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "manifest": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "per_file": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_scenario_middle_swap_stripped_header": {
+      "header_strict": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "header_tolerant": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "manifest": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "flagged": 200,
+        "flagged_share": 1.0,
+        "trials": 200
+      },
+      "per_file": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "clean_false_flag": {
+      "header_strict": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "header_tolerant": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "manifest": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      },
+      "per_file": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "flagged": 0,
+        "flagged_share": 0.0,
+        "trials": 200
+      }
+    },
+    "middle_drop_header_kept_header_strict_flagged_share": 1.0,
+    "middle_drop_header_kept_header_tolerant_flagged_share": 1.0,
+    "middle_drop_header_kept_manifest_flagged_share": 1.0,
+    "middle_drop_header_kept_per_file_flagged_share": 0.0,
+    "middle_drop_stripped_header_header_strict_flagged_share": 1.0,
+    "middle_drop_stripped_header_header_tolerant_flagged_share": 0.0,
+    "middle_drop_stripped_header_manifest_flagged_share": 1.0,
+    "middle_drop_stripped_header_per_file_flagged_share": 0.0,
+    "middle_swap_header_kept_header_strict_flagged_share": 1.0,
+    "middle_swap_header_kept_header_tolerant_flagged_share": 1.0,
+    "middle_swap_header_kept_manifest_flagged_share": 1.0,
+    "middle_swap_header_kept_per_file_flagged_share": 0.0,
+    "middle_swap_stripped_header_header_strict_flagged_share": 1.0,
+    "middle_swap_stripped_header_header_tolerant_flagged_share": 0.0,
+    "middle_swap_stripped_header_manifest_flagged_share": 1.0,
+    "middle_swap_stripped_header_per_file_flagged_share": 0.0
+  },
+  "segments": 4
+}

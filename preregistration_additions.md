@@ -277,3 +277,21 @@ Falsifier: chain-only flagged share above 0.01 under recomputed links, external-
 stale-link chain-only flagged share below 0.99, or any untampered chain flagged.
 
 Command: `cargo run --locked -q --release -- middlebench --seed 7 --chains 200 --len 16 --out results/1309-middlebench.json`
+
+## 2026-12-01T03:30:43Z segmentbench proposal:81bf31cea62d3aacf4316de180693a0efccd9847344857f5453a0bcbafe82c93
+
+Hypothesis: on 200 seeded synthetic chains of 4 segments of 8 records, deleting one middle segment and stripping the
+next segment's previous-tail header is flagged by a per-file verifier and by a header-linked verifier that tolerates a
+missing header at share 0.0, while a header-linked strict verifier and a manifest verifier (externally held segment
+count and tail hashes) flag all (1.0). With the header kept, the header-linked verifier flags all (1.0) and the
+per-file verifier flags none (0.0). Swapping two middle segments with headers kept is flagged by the header-linked
+verifier at 1.0. No untampered chain is flagged by any verifier. SIMULATED, model-free synthetic chains; unkeyed hashes.
+
+Pre-registered metric: `/segment/middle_drop_stripped_header_per_file_flagged_share`.
+Expected: stays at 0.0 (expected_range 0.0 to 0.01).
+
+Falsifier: per-file or tolerant header-linked flagged share above 0.01 on stripped-header middle deletion, strict
+header-linked or manifest flagged share below 0.99, header-kept header-linked share below 0.99, or any untampered
+chain flagged.
+
+Command: `cargo run --locked -q --release -- segmentbench --seed 7 --chains 200 --segments 4 --seglen 8 --out results/1310-segmentbench.json`

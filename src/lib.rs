@@ -22,6 +22,7 @@ pub mod logcost;
 pub mod middlebench;
 pub mod outagesweep;
 pub mod refillsweep;
+pub mod segmentbench;
 pub mod splicebench;
 pub mod replaybench;
 pub mod rewindbench;

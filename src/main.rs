@@ -203,6 +203,19 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free whole-segment deletion and swap benchmark (synthetic rotated segments).
+    Segmentbench {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        chains: usize,
+        #[arg(long)]
+        segments: usize,
+        #[arg(long)]
+        seglen: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free rewind (truncate, append, re-anchor) benchmark (synthetic chains).
     Rewindbench {
         #[arg(long)]
@@ -468,6 +481,23 @@ fn main() -> anyhow::Result<()> {
             if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
             std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
             println!("{}", serde_json::to_string_pretty(&v["middle_delete"])?);
+        }
+        Cmd::Segmentbench { seed, chains, segments, seglen, out } => {
+            let started = std::time::SystemTime::now();
+            let t0 = std::time::Instant::now();
+            let mut v = attestchain::segmentbench::run(seed, chains, segments, seglen);
+            let ts = started.duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            v["provenance"] = serde_json::json!({
+                "started_at": attestchain::fieldbench::iso_utc(ts),
+                "seeds": [seed],
+                "command": format!("cargo run --locked -q --release -- segmentbench --seed {seed} --chains {chains} --segments {segments} --seglen {seglen} --out results/1310-segmentbench.json"),
+                "hardware": format!("{} {} (cpu only)", std::env::consts::OS, std::env::consts::ARCH),
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic:seeded", "license": "MIT (generated, no external data)"}],
+            });
+            if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
+            println!("{}", serde_json::to_string_pretty(&v["segment"])?);
         }
         Cmd::Splicebench { seed, chains, len, out } => {
             let started = std::time::SystemTime::now();

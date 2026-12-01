@@ -239,3 +239,19 @@ flags 1.0 (`/middle_delete/recomputed_external_count_flagged_share`). With links
 sequence-gap verifier flags 1.0 (`/middle_delete/recomputed_no_renumber_sequence_gap_flagged_share`). No untampered
 chain is flagged (the `flagged` field under `/middle_delete/clean_false_flag` is 0 for every verifier). Limit:
 synthetic logs with unkeyed hashes; a keyed or signed chain changes what the attacker can recompute.
+
+## Segment-deletion benchmark (synthetic, model-free)
+
+`attestchain segmentbench --seed 7 --chains 200 --segments 4 --seglen 8 --out results/1310-segmentbench.json`
+splits a synthetic hash-chained log into rotated segments, each with a previous-tail header, and deletes or swaps
+whole middle segments. Deleting one middle segment and stripping the next segment's header is flagged by a per-file
+verifier at 0.0 (`/segment/middle_drop_stripped_header_per_file_flagged_share`) and by a header-linked verifier that
+tolerates a missing header at 0.0 (`/segment/middle_drop_stripped_header_header_tolerant_flagged_share`), while a strict
+header-linked verifier flags 1.0 (`/segment/middle_drop_stripped_header_header_strict_flagged_share`) and a manifest
+verifier holding the segment count and tail hashes flags 1.0 (`/segment/middle_drop_stripped_header_manifest_flagged_share`).
+With the header kept, the per-file verifier still flags 0.0 (`/segment/middle_drop_header_kept_per_file_flagged_share`)
+and the tolerant header-linked verifier flags 1.0 (`/segment/middle_drop_header_kept_header_tolerant_flagged_share`).
+Swapping two middle segments with headers kept is flagged by the tolerant header-linked verifier at 1.0
+(`/segment/middle_swap_header_kept_header_tolerant_flagged_share`). No untampered chain is flagged (the `flagged` field
+under `/segment/clean_false_flag` is 0 for every verifier). Limit: synthetic logs with unkeyed hashes; the manifest is
+assumed to be held out of the attacker's reach.
