@@ -343,3 +343,18 @@ Falsifier: link-only detected share above 0.05 on swapped chains with recomputed
 verifier detecting fewer than 0.95 of them, or any untampered chain rejected.
 
 Command: `cargo run --locked -q --release -- reorderbench --seed 7 --chains 200 --len 16 --out results/1314-reorderbench.json`
+
+## 2026-12-01T03:51:45Z rehashbench proposal:87cb30413de3255b5080550a77571e91de2f4416552e2682a88ac501f384b24e
+
+Hypothesis: on 200 seeded synthetic hash-chained logs of 16 records, with one payload rewritten at a seeded position and
+its own hash and all later links recomputed, a link-only verifier detects none (detected share 0.0) at every position,
+while a verifier holding a pinned head digest from before the mutation detects all of them (1.0), and neither rejects
+untampered chains. SIMULATED, unkeyed hashes.
+
+Pre-registered metric: `/rehash/detected_share_without_head_digest`.
+Expected: 0.0 (expected_range 0.0 to 0.05); head-digest detected share at least 0.95.
+
+Falsifier: link-only detected share above 0.05 on self-rehashed mutations, or the head-digest verifier detecting fewer
+than 0.95 of them, or any untampered chain rejected.
+
+Command: `cargo run --locked -q --release -- rehashbench --seed 7 --chains 200 --len 16 --out results/1316-rehashbench.json`

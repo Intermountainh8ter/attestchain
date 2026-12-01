@@ -294,3 +294,13 @@ also checks contiguous sequence numbers detects all, at rate 1.0 (`/reorder/seq_
 Neither rejects untampered chains, at rate 0.0 (`/reorder/link_only_false_reject_share_honest`,
 `/reorder/seq_check_false_reject_share_honest`). Limit: synthetic chains with unkeyed hashes; an attacker who also
 rewrites sequence numbers is not modelled.
+
+## Self-rehash benchmark (synthetic, model-free)
+
+`attestchain rehashbench --seed 7 --chains 200 --len 16 --out results/1316-rehashbench.json`
+rewrites one record's payload at each of 16 positions in seeded synthetic hash chains and recomputes that
+record's hash and every later link. A link-only verifier detects these at rate 0.0
+(`/rehash/detected_share_without_head_digest`); a verifier that also holds a pinned head digest from before the
+mutation detects them at rate 1.0 (`/rehash/detected_share_with_head_digest`). Untampered chains are rejected at
+rate 0.0 (`/rehash/false_reject_share_honest_with_head_digest`). Limit: synthetic unkeyed hashes, so this shows a
+property of the construction, not of any provider.

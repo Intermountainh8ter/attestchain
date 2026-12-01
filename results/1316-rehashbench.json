@@ -1,0 +1,124 @@
+{
+  "chains": 200,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- rehashbench --seed 7 --chains 200 --len 16 --out results/1316-rehashbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:52:12Z",
+    "wall_s": 0.191991791
+  },
+  "rehash": {
+    "by_position": [
+      {
+        "position": 0,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 1,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 2,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 3,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 4,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 5,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 6,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 7,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 8,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 9,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 10,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 11,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 12,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 13,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 14,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      },
+      {
+        "position": 15,
+        "trials": 200,
+        "with_head_digest": 1.0,
+        "without_head_digest": 0.0
+      }
+    ],
+    "detected_share_with_head_digest": 1.0,
+    "detected_share_without_head_digest": 0.0,
+    "false_reject_share_honest_with_head_digest": 0.0,
+    "false_reject_share_honest_without_head_digest": 0.0
+  },
+  "seed": 7
+}
