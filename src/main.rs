@@ -265,6 +265,17 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free truncated-tag forgery benchmark (synthetic).
+    Tagbench {
+        #[arg(long)]
+        seed: u64,
+        #[arg(long)]
+        chains: usize,
+        #[arg(long)]
+        len: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free stolen-key forged-insertion benchmark (synthetic).
     Forgedbench {
         #[arg(long)]
@@ -756,6 +767,23 @@ fn main() -> anyhow::Result<()> {
             if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
             std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
             println!("{}", serde_json::to_string_pretty(&v["sampled"])?);
+        }
+        Cmd::Tagbench { seed, chains, len, out } => {
+            let started = std::time::SystemTime::now();
+            let t0 = std::time::Instant::now();
+            let mut v = attestchain::tagbench::run(seed, chains, len);
+            let ts = started.duration_since(std::time::UNIX_EPOCH)?.as_secs();
+            v["provenance"] = serde_json::json!({
+                "started_at": attestchain::fieldbench::iso_utc(ts),
+                "seeds": [seed],
+                "command": format!("cargo run --locked -q --release -- tagbench --seed {seed} --chains {chains} --len {len} --out results/1340-tagbench.json"),
+                "hardware": format!("{} {} (cpu only)", std::env::consts::OS, std::env::consts::ARCH),
+                "wall_s": t0.elapsed().as_secs_f64(),
+                "data_sources": [{"url": "synthetic: seeded in-process generator, no external data", "license": "MIT (own code)"}],
+            });
+            if let Some(dir) = out.parent() { std::fs::create_dir_all(dir)?; }
+            std::fs::write(&out, serde_json::to_string_pretty(&v)?)?;
+            println!("{}", serde_json::to_string_pretty(&v["tag"])?);
         }
         Cmd::Forgedbench { seed, chains, len, out } => {
             let started = std::time::SystemTime::now();

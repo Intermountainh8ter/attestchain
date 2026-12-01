@@ -414,3 +414,14 @@ fraction of the link checks. At fraction 0.10 a single deleted record is flagged
 (`/sampled/detected_share_k4_contiguous_fraction_0_10`). The false-alarm share on untampered logs is 0.0
 (`/sampled/false_alarm_share_fraction_0_10`). Limit: synthetic logs, unlinked deletions only; a writer who relinks after
 deleting is outside this test.
+
+## Truncated-tag forgery benchmark (synthetic, model-free)
+
+`attestchain tagbench --seed 7 --chains 20000 --len 16 --out results/1340-tagbench.json`
+replaces the last record's body in seeded HMAC-tagged 16-record logs and sets its stored tag to random bytes. A verifier
+comparing only the first 8 bits of the tag accepts the forgery at a share of 0.00355 (`/tag/accepted_share_b8`), exact
+interval 0.0027735890377892924 to 0.0044757634533693635 (`/tag/accepted_interval_b8`), which contains the ideal
+0.00390625 (`/tag/ideal_share_b8`). At 1 bit the share is 0.50215 (`/tag/accepted_share_b1`) and at 4 bits 0.0608
+(`/tag/accepted_share_b4`). The full-tag verifier accepts 0.0 (`/tag/accepted_share_full_tag`) and no untampered log is
+rejected at any width (`/tag/false_reject_share_full_tag`). Limit: only the last record is forged, a mid-log forgery
+would also have to survive every later recomputed link; synthetic logs only.

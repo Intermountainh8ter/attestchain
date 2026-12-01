@@ -505,3 +505,17 @@ Expected: about 0.10 (expected_range 0.07 to 0.13).
 Falsifier: k=1 share at fraction 0.10 outside 0.07 to 0.13, any false alarm on untampered logs, or a full-walk miss.
 
 Command: `cargo run --locked -q --release -- sampledbench --seed 7 --chains 2000 --len 32 --out results/1338-sampledbench.json`
+
+## 2026-12-01T05:39:03Z tagbench proposal:9fcdc70138a97f32fab05361b0299b70268bf195aa124d9e0dfbe84a699bb335
+
+Hypothesis: on 20000 seeded synthetic 16-record HMAC-tagged logs (seed 7), the last record's body is replaced and its
+stored tag set to 32 random bytes. A verifier comparing only the first 8 bits of each stored tag accepts the forged
+record at a share whose exact 95% interval contains 2^-8 (0.0039); the full-tag verifier accepts none; no untampered
+log is rejected at any compared width b in {1, 2, 4, 8, 12, 16}. SIMULATED, model-free.
+
+Pre-registered metric: `/tag/accepted_share_b8`.
+Expected: about 0.0039 (expected_range 0.001 to 0.009).
+
+Falsifier: the exact interval at b=8 excludes 2^-8, any untampered log is rejected, or the full-tag verifier accepts a forged record.
+
+Command: `cargo run --locked -q --release -- tagbench --seed 7 --chains 20000 --len 16 --out results/1340-tagbench.json`

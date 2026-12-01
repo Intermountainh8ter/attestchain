@@ -1,0 +1,67 @@
+{
+  "chains": 20000,
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- tagbench --seed 7 --chains 20000 --len 16 --out results/1340-tagbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:39:22Z",
+    "wall_s": 7.040196389
+  },
+  "seed": 7,
+  "tag": {
+    "accepted_interval_b1": [
+      0.49519565529396303,
+      0.5091037195000667
+    ],
+    "accepted_interval_b12": [
+      0.00008117914280320049,
+      0.0005833193489125921
+    ],
+    "accepted_interval_b16": [
+      0.0,
+      0.00018442696396187008
+    ],
+    "accepted_interval_b2": [
+      0.24485362920346515,
+      0.2569188745865919
+    ],
+    "accepted_interval_b4": [
+      0.05752723085919281,
+      0.06420114604842758
+    ],
+    "accepted_interval_b8": [
+      0.0027735890377892924,
+      0.0044757634533693635
+    ],
+    "accepted_share_b1": 0.50215,
+    "accepted_share_b12": 0.00025,
+    "accepted_share_b16": 0.0,
+    "accepted_share_b2": 0.25085,
+    "accepted_share_b4": 0.0608,
+    "accepted_share_b8": 0.00355,
+    "accepted_share_full_tag": 0.0,
+    "chains_tested": 20000,
+    "false_reject_share_b1": 0.0,
+    "false_reject_share_b12": 0.0,
+    "false_reject_share_b16": 0.0,
+    "false_reject_share_b2": 0.0,
+    "false_reject_share_b4": 0.0,
+    "false_reject_share_b8": 0.0,
+    "false_reject_share_full_tag": 0.0,
+    "ideal_share_b1": 0.5,
+    "ideal_share_b12": 0.000244140625,
+    "ideal_share_b16": 0.0000152587890625,
+    "ideal_share_b2": 0.25,
+    "ideal_share_b4": 0.0625,
+    "ideal_share_b8": 0.00390625
+  }
+}
