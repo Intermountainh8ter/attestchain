@@ -490,3 +490,18 @@ Falsifier: prefix-anchor share at k=10 outside 0.40 to 0.57, any detection by th
 checkpoint, or a false reject on untampered logs.
 
 Command: `cargo run --locked -q --release -- forgedbench --seed 7 --chains 2000 --len 32 --out results/1337-forgedbench.json`
+
+## 2026-12-01T05:32:44Z sampledbench proposal:40ed040c3cfe476c430192f1bea17b7ecca07fe4399a1d461a1ff7ad0ac9d25c
+
+Hypothesis: on 2000 seeded synthetic 32-record SHA-256-linked logs (seed 7), k middle records are deleted without
+relinking. A verifier recomputing a seeded random 10 percent of the link checks flags a single deleted record in
+about 10 percent of chains (between 0.07 and 0.13), a k=4 scattered deletion in about 1-(0.9)^4, and a k=4 contiguous
+deletion (one broken link) again in about 10 percent; the full walk flags 1.0 and the untampered false-alarm share is 0.0.
+SIMULATED, model-free.
+
+Pre-registered metric: `/sampled/detected_share_k1_fraction_0_10`.
+Expected: about 0.10 (expected_range 0.07 to 0.13).
+
+Falsifier: k=1 share at fraction 0.10 outside 0.07 to 0.13, any false alarm on untampered logs, or a full-walk miss.
+
+Command: `cargo run --locked -q --release -- sampledbench --seed 7 --chains 2000 --len 32 --out results/1338-sampledbench.json`

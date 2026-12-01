@@ -402,3 +402,15 @@ at or before the anchor index change the anchored record. An exact (length, head
 1.0 at k=10 (`/forged/detected_share_k10_checkpoint`). False-reject share on untampered logs is 0.0 for all three. The
 pre-registered range 0.40 to 0.57 held. Limit: synthetic logs, one uniform placement rule, and the checkpoint must come
 from outside the key holder's reach.
+
+## Sampled-verifier deletion benchmark (synthetic, model-free)
+
+`attestchain sampledbench --seed 7 --chains 2000 --len 32 --out results/1338-sampledbench.json`
+deletes k middle records without relinking from seeded 32-record SHA-256-linked logs and checks only a seeded random
+fraction of the link checks. At fraction 0.10 a single deleted record is flagged in 0.088 of chains
+(`/sampled/detected_share_k1_fraction_0_10`), inside the pre-registered 0.07 to 0.13 range, against 1.0 for the full walk
+(`/sampled/detected_share_k1_full_walk`). Four scattered deletions are flagged in 0.374
+(`/sampled/detected_share_k4_scattered_fraction_0_10`) and four contiguous deletions, which break one link, in 0.1095
+(`/sampled/detected_share_k4_contiguous_fraction_0_10`). The false-alarm share on untampered logs is 0.0
+(`/sampled/false_alarm_share_fraction_0_10`). Limit: synthetic logs, unlinked deletions only; a writer who relinks after
+deleting is outside this test.

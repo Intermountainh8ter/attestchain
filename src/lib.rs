@@ -37,6 +37,7 @@ pub mod redactbench;
 pub mod rehashbench;
 pub mod reorderbench;
 pub mod rewindbench;
+pub mod sampledbench;
 pub mod tailbench;
 pub mod tamper;
 pub mod truncsweep;

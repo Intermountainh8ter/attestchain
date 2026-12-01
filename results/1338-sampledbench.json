@@ -1,0 +1,91 @@
+{
+  "chains": 2000,
+  "len": 32,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- sampledbench --seed 7 --chains 2000 --len 32 --out results/1338-sampledbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:33:00Z",
+    "wall_s": 0.472131444
+  },
+  "sampled": {
+    "chains_tested": 2000,
+    "detected_interval_k1_fraction_0_05": [
+      0.049534667233366914,
+      0.07077953726883762
+    ],
+    "detected_interval_k1_fraction_0_10": [
+      0.07594517775871618,
+      0.10127788287047229
+    ],
+    "detected_interval_k1_fraction_0_25": [
+      0.2379663611547314,
+      0.27674853585588777
+    ],
+    "detected_interval_k1_fraction_0_50": [
+      0.4963383841881649,
+      0.5406073040819939
+    ],
+    "detected_interval_k4_contiguous_fraction_0_05": [
+      0.030054275443112066,
+      0.04733386430501291
+    ],
+    "detected_interval_k4_contiguous_fraction_0_10": [
+      0.09614456964687529,
+      0.12401193274290451
+    ],
+    "detected_interval_k4_contiguous_fraction_0_25": [
+      0.25454604293885674,
+      0.2941186149851277
+    ],
+    "detected_interval_k4_contiguous_fraction_0_50": [
+      0.4918385847724934,
+      0.5361203146361158
+    ],
+    "detected_interval_k4_scattered_fraction_0_05": [
+      0.1265089423393942,
+      0.15755022861389562
+    ],
+    "detected_interval_k4_scattered_fraction_0_10": [
+      0.3527418978382756,
+      0.39562818682248946
+    ],
+    "detected_interval_k4_scattered_fraction_0_25": [
+      0.6438341317694953,
+      0.6856810483997919
+    ],
+    "detected_interval_k4_scattered_fraction_0_50": [
+      0.928680680404123,
+      0.9500067611955056
+    ],
+    "detected_share_k1_fraction_0_05": 0.0595,
+    "detected_share_k1_fraction_0_10": 0.088,
+    "detected_share_k1_fraction_0_25": 0.257,
+    "detected_share_k1_fraction_0_50": 0.5185,
+    "detected_share_k1_full_walk": 1.0,
+    "detected_share_k4_contiguous_fraction_0_05": 0.038,
+    "detected_share_k4_contiguous_fraction_0_10": 0.1095,
+    "detected_share_k4_contiguous_fraction_0_25": 0.274,
+    "detected_share_k4_contiguous_fraction_0_50": 0.514,
+    "detected_share_k4_contiguous_full_walk": 1.0,
+    "detected_share_k4_scattered_fraction_0_05": 0.1415,
+    "detected_share_k4_scattered_fraction_0_10": 0.374,
+    "detected_share_k4_scattered_fraction_0_25": 0.665,
+    "detected_share_k4_scattered_fraction_0_50": 0.94,
+    "detected_share_k4_scattered_full_walk": 1.0,
+    "false_alarm_share_fraction_0_05": 0.0,
+    "false_alarm_share_fraction_0_10": 0.0,
+    "false_alarm_share_fraction_0_25": 0.0,
+    "false_alarm_share_fraction_0_50": 0.0,
+    "false_alarm_share_full_walk": 0.0
+  },
+  "seed": 7
+}
