@@ -456,3 +456,21 @@ Falsifier: share at rate 1, T=60 outside 0.05 to 0.15, or share at rate 4, T=15 
 by more than 0.03 (rate times interval held at 60 records).
 
 Command: `cargo run --locked -q --release -- cadencebench --seed 7 --chains 2000 --out results/1334-cadencebench.json`
+
+## 2026-12-01T05:24:40Z burstbench proposal:85a2c47264d8c1722799bd202f5f603f446f072dd2b7a6c235a348eef60553d7
+
+Hypothesis: on 2000 seeded synthetic 600 s logs (seed 7, mean rate 4 records/s; bursty arrivals are on/off with a
+60 s period, 10 percent duty at 10x the off-duty-averaged rate, seeded random phase), the time-based policy (T=60 s)
+leaves an undetected share of tail cuts (cuts removing at least one record, uniform seeded cut time) between 0.08 and
+0.16 under both Poisson and bursty arrivals, while the count-based policy (N=240 records, matched mean interval)
+differs from the time policy by more than 0.03 under bursty arrivals and by at most 0.03 under Poisson; the standard
+deviation across chains of records uncovered at log end is larger under bursty arrivals for the time policy than for
+the count policy. SIMULATED, model-free.
+
+Pre-registered metric: `/bursty/undetected_share_time_policy`.
+Expected: about 0.10 (expected_range 0.08 to 0.16).
+
+Falsifier: time-policy share under bursty arrivals outside 0.08 to 0.16, or count-policy share within 0.03 of the time
+policy under bursty arrivals.
+
+Command: `cargo run --locked -q --release -- burstbench --seed 7 --chains 2000 --out results/1336-burstbench.json`

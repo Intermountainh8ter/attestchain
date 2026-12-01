@@ -1,0 +1,43 @@
+{
+  "burst_duty": 0.1,
+  "burst_period_s": 60.0,
+  "bursty": {
+    "cuts_removing_no_record": 76,
+    "mean_uncovered_count_policy": 118.402,
+    "mean_uncovered_time_policy": 239.489,
+    "std_uncovered_count_policy": 87.05834478095706,
+    "std_uncovered_time_policy": 15.397658231042785,
+    "undetected_share_count_policy": 0.011434511434511435,
+    "undetected_share_time_policy": 0.10862785862785863
+  },
+  "chains": 2000,
+  "count_every": 240,
+  "log_seconds": 600.0,
+  "mean_rate_per_s": 4,
+  "poisson": {
+    "cuts_removing_no_record": 0,
+    "mean_uncovered_count_policy": 115.978,
+    "mean_uncovered_time_policy": 240.236,
+    "std_uncovered_count_policy": 85.94272229805148,
+    "std_uncovered_time_policy": 15.4923304896326,
+    "undetected_share_count_policy": 0.0525,
+    "undetected_share_time_policy": 0.1035
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- burstbench --seed 7 --chains 2000 --out results/1336-burstbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:24:55Z",
+    "wall_s": 0.225996139
+  },
+  "seed": 7,
+  "time_interval_s": 60
+}

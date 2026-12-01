@@ -377,3 +377,17 @@ The second half of the hypothesis is refuted: at rate 4 per second and T=15 (sam
 0.0265 (`/cadence/undetected_share_rate4_t15`). The share follows the interval alone
 (rate 16 per second, T=60: 0.0995 at `/cadence/undetected_share_rate16_t60`). Limit: synthetic arrivals; cuts that
 remove no record are excluded and counted in the results file.
+
+## Burst checkpointing benchmark (synthetic, model-free)
+
+`attestchain burstbench --seed 7 --chains 2000 --out results/1336-burstbench.json`
+compares count-based (every 240 records) and time-based (every 60 s) checkpointing at the same mean arrival rate
+(4 records per second over 600 s), under Poisson and on/off bursty arrivals (60 s period, 10 percent duty). The
+time-policy undetected share of tail cuts is 0.1086 under bursty arrivals (`/bursty/undetected_share_time_policy`) and
+0.1035 under Poisson (`/poisson/undetected_share_time_policy`), inside the pre-registered 0.08 to 0.16 range. The
+count-policy share is 0.0114 under bursty arrivals (`/bursty/undetected_share_count_policy`) and 0.0525 under Poisson
+(`/poisson/undetected_share_count_policy`), so the count policy differs from the time policy by more than 0.03 in both
+arms; the pre-registered claim that it differs by at most 0.03 under Poisson is refuted. The pre-registered spread
+claim is also refuted: the standard deviation of uncovered records is 15.40 for the time policy under bursty arrivals
+(`/bursty/std_uncovered_time_policy`) against 87.06 for the count policy (`/bursty/std_uncovered_count_policy`).
+Limit: the burst period equals the time interval, so each 60 s window holds exactly one burst; synthetic arrivals only.
