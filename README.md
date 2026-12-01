@@ -284,3 +284,13 @@ clock step of 30 s (`/step_s`); separate seeded attacks append a re-hashed recor
 (`/clock/window_large_detection_share_backdate_30s`) and the 300 s backdating at 1.0
 (`/clock/window_large_detection_share_backdate_300s`). Limit: synthetic chains and unkeyed hashes, so this shows a
 property of the construction, not of any logger.
+
+## Record-swap benchmark (synthetic, model-free)
+
+`attestchain reorderbench --seed 7 --chains 200 --len 16 --out results/1314-reorderbench.json`
+swaps k disjoint record pairs (k of 1, 2 and 4) in seeded synthetic hash-chained logs and recomputes every link. A
+link-only verifier detects none of them, at rate 0.0 (`/reorder/link_only_detected_share_recomputed`). A verifier that
+also checks contiguous sequence numbers detects all, at rate 1.0 (`/reorder/seq_check_detected_share_recomputed`).
+Neither rejects untampered chains, at rate 0.0 (`/reorder/link_only_false_reject_share_honest`,
+`/reorder/seq_check_false_reject_share_honest`). Limit: synthetic chains with unkeyed hashes; an attacker who also
+rewrites sequence numbers is not modelled.

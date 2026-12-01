@@ -328,3 +328,18 @@ Falsifier: strict-monotonic false-alarm share on honest chains with a seeded bac
 window at least as large as the step rejecting any honest chain.
 
 Command: `cargo run --locked -q --release -- clockbench --seed 7 --chains 200 --len 16 --out results/1313-clockbench.json`
+
+## 2026-12-01T03:45:54Z reorderbench proposal:2012b4e4e89c413d66c7a833b4917a2938058e5212a89d4fa0df8dd4ea4e22c0
+
+Hypothesis: when k seeded record pairs are swapped in 200 seeded synthetic hash-chained logs of 16 records and every
+later link is recomputed, a link-only verifier detects none of the swapped chains (detected share 0.0) while a
+verifier that also checks contiguous sequence numbers detects all of them (1.0), and neither rejects untampered
+chains. SIMULATED, model-free synthetic chains; unkeyed hashes.
+
+Pre-registered metric: `/reorder/link_only_detected_share_recomputed`.
+Expected: 0.0 (expected_range 0.0 to 0.05).
+
+Falsifier: link-only detected share above 0.05 on swapped chains with recomputed links, or the sequence-checking
+verifier detecting fewer than 0.95 of them, or any untampered chain rejected.
+
+Command: `cargo run --locked -q --release -- reorderbench --seed 7 --chains 200 --len 16 --out results/1314-reorderbench.json`

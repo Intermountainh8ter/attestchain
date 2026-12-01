@@ -1,0 +1,117 @@
+{
+  "chains": 200,
+  "ks": [
+    1,
+    2,
+    4
+  ],
+  "len": 16,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- reorderbench --seed 7 --chains 200 --len 16 --out results/1314-reorderbench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T03:46:28Z",
+    "wall_s": 0.05599077
+  },
+  "reorder": {
+    "by_case_honest": {
+      "link_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "seq_check": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      }
+    },
+    "by_case_swap_1": {
+      "link_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "seq_check": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "by_case_swap_2": {
+      "link_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "seq_check": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "by_case_swap_4": {
+      "link_only": {
+        "ci95_exact": [
+          0.0,
+          0.018275340355136283
+        ],
+        "rejected": 0,
+        "rejected_share": 0.0,
+        "trials": 200
+      },
+      "seq_check": {
+        "ci95_exact": [
+          0.9817246596448637,
+          1.0
+        ],
+        "rejected": 200,
+        "rejected_share": 1.0,
+        "trials": 200
+      }
+    },
+    "link_only_detected_share_recomputed": 0.0,
+    "link_only_detected_share_swap_1": 0.0,
+    "link_only_detected_share_swap_2": 0.0,
+    "link_only_detected_share_swap_4": 0.0,
+    "link_only_false_reject_share_honest": 0.0,
+    "seq_check_detected_share_recomputed": 1.0,
+    "seq_check_detected_share_swap_1": 1.0,
+    "seq_check_detected_share_swap_2": 1.0,
+    "seq_check_detected_share_swap_4": 1.0,
+    "seq_check_false_reject_share_honest": 0.0
+  },
+  "seed": 7
+}
