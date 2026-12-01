@@ -14,6 +14,7 @@
 pub mod canonbench;
 pub mod chainbench;
 pub mod classbench;
+pub mod dupbench;
 pub mod fieldbench;
 pub mod fleetlog;
 pub mod forksweep;

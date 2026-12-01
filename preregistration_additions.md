@@ -375,3 +375,19 @@ Falsifier: commitment-with-placeholder accepted share below 0.95, or raw-field a
 placeholder-omitted accepted share above 0.0.
 
 Command: `cargo run --locked -q --release -- redactbench --seed 7 --chains 200 --len 16 --out results/1317-redactbench.json`
+
+## 2026-12-01T03:59:38Z dupbench proposal:047eb4e2f2f12ec6bc77be0615b13922f19f2dda0c7fac9399a6d378e1f50d10
+
+Hypothesis: on seeded synthetic chains (200 chains, length 16, seed 7) with one duplicated record inserted at a seeded
+later position, a link-only verifier accepts 0.0 of naive copies (copy keeps its old links) but accepts 1.0 of
+relinked-and-renumbered copies; a contiguity check alone also accepts 1.0 of relinked-and-renumbered copies; only a
+payload-uniqueness check detects them (accepted share 0.0), with a false-reject share of 0.0 on honest chains.
+SIMULATED, model-free synthetic records; unkeyed hashes.
+
+Pre-registered metric: `/duplicate/accepted_share_relinked_link_only`.
+Expected: 1.0 (expected_range 1.0 to 1.0).
+
+Falsifier: link-only accepts less than 1.0 of relinked-and-renumbered duplicates, or payload-uniqueness accepts more
+than 0.0 of them, or any verifier rejects an honest chain.
+
+Command: `cargo run --locked -q --release -- dupbench --seed 7 --chains 200 --len 16 --out results/1318-dupbench.json`

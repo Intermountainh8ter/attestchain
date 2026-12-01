@@ -317,3 +317,15 @@ content is accepted at 0.0 by a verifier that recomputes the record hash
 (`/redaction/accepted_share_swapped_placeholder_recomputing_verifier`) and at 1.0 by one that only checks retained
 fields (`/redaction/accepted_share_swapped_placeholder_retained_only_verifier`). Limit: synthetic records and
 unkeyed hashes, so this shows a property of the construction, not of any product.
+
+## Duplicate-record benchmark (synthetic, model-free)
+
+`attestchain dupbench --seed 7 --chains 200 --len 16 --out results/1318-dupbench.json`
+inserts a copy of one seeded record at a seeded later position in seeded synthetic hash-chained logs.
+A naive copy keeps its old links and is accepted at rate 0.0 by the link-only verifier
+(`/duplicate/accepted_share_naive_link_only`). A relinked and renumbered copy is accepted at rate 1.0
+by the link-only verifier (`/duplicate/accepted_share_relinked_link_only`) and at rate 1.0 by a
+contiguity check (`/duplicate/accepted_share_relinked_contiguity`); a payload-uniqueness check
+accepts it at rate 0.0 (`/duplicate/accepted_share_relinked_payload_unique`), with a false-reject
+rate of 0.0 on honest chains (`/duplicate/false_reject_share_payload_unique`). Limit: synthetic
+payloads are unique by construction, so uniqueness is only usable where real records cannot legitimately repeat.
