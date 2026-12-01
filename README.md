@@ -351,3 +351,18 @@ A successor-link-only verifier detects the final-position edit at share 0.0
 (`/position/detected_share_linkonly_by_position`), and the false-reject share on untampered logs is 0.0
 (`/position/false_reject_share_linkonly`). Limit: the logs are synthetic, so this shows a property of the construction,
 not of any provider.
+
+## Localisation benchmark (synthetic, model-free)
+
+`attestchain localisebench --seed 7 --chains 200 --len 32 --out results/1332-localisebench.json`
+asks which record a failing verifier names, not only whether it fails. After a one-byte payload flip
+with no recomputation, the successor-link-only verifier names the edited record at share 0.0
+(`/localise/named_share_flip_linkonly`; it detects 0.965 of flips at `/localise/flip/linkonly/detected_share`, since a flip in the
+final record is never checked), and the recompute-own-hash verifier names it at share 1.0
+(`/localise/named_share_flip_recompute`). After a rewrite with all later hashes recomputed, the
+recompute verifier names it at share 0.0 (`/localise/named_share_rewrite_recompute`), the
+head-anchored verifier detects at share 1.0 (`/localise/rewrite/anchored/detected_share`) but names the edited record at
+share 0.0 (`/localise/named_share_rewrite_anchored`), and the keyed HMAC verifier names it at share 1.0
+(`/localise/named_share_rewrite_keyed`). Untampered logs are never rejected
+(`/localise/false_reject_share_keyed`). Limit: synthetic records, and "named" depends on the
+reporting convention stated in `src/localisebench.rs`.

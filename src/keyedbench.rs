@@ -34,7 +34,7 @@ pub struct Rec {
     pub tag: [u8; 32],
 }
 
-fn msg(i: usize, payload: &str, prev: &[u8; 32]) -> Vec<u8> {
+pub fn msg(i: usize, payload: &str, prev: &[u8; 32]) -> Vec<u8> {
     let mut m = format!("{i}|{payload}|").into_bytes();
     m.extend_from_slice(prev);
     m

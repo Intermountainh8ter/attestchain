@@ -423,3 +423,21 @@ Falsifier: detected_share_linkonly_last above 0.05, any interior position below 
 final-position share below 1.0, or any false reject on untampered logs.
 
 Command: `cargo run --locked -q --release -- editbench --seed 7 --chains 200 --len 16 --out results/1321-editbench.json`
+
+## 2026-12-01T05:10:30Z localisebench proposal:ca9f5c94475ffc906a9314c835b726c1c35afc8150f65afcf249ebcebfcd3913
+
+Hypothesis: on 200 seeded synthetic hash-chained logs of 32 records (seed 7), after a single-byte flip in a record's
+payload at a seeded position k with no hash recomputation, a successor-link-only verifier (record i recomputed hash must
+equal record i+1 prev) names the edited record k as its first failing index at share 0.0 (it names k+1, or detects
+nothing when k is final), while a recompute-own-hash verifier names k at share 1.0; after a recomputed rewrite at k,
+plain and recompute verifiers detect at share 0.0, a head-anchored verifier detects at 1.0 but names k at share 0.0
+(it fails only at the head), and a keyed HMAC verifier names k at share 1.0; no untampered log is rejected by any mode.
+SIMULATED, model-free synthetic records.
+
+Pre-registered metric: `/localise/named_share_flip_linkonly`.
+Expected: named-k share for the link-only verifier on a single-byte flip equals 0.0 (expected_range 0.0 to 0.05).
+
+Falsifier: link-only named-k share above 0.05, recompute named-k share on flips below 0.99, anchored named-k share on
+recomputed rewrites above 0.05, keyed named-k share on rewrites below 0.99, or any false reject on untampered logs.
+
+Command: `cargo run --locked -q --release -- localisebench --seed 7 --chains 200 --len 32 --out results/1332-localisebench.json`

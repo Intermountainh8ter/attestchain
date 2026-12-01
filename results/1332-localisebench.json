@@ -1,0 +1,101 @@
+{
+  "localise": {
+    "chains": 200,
+    "false_reject_share_anchored": 0.0,
+    "false_reject_share_keyed": 0.0,
+    "false_reject_share_linkonly": 0.0,
+    "false_reject_share_recompute": 0.0,
+    "flip": {
+      "anchored": {
+        "detected_share": 1.0,
+        "named_interval_95": [
+          0.9817246596448612,
+          1.0
+        ],
+        "named_share": 1.0
+      },
+      "keyed": {
+        "detected_share": 1.0,
+        "named_interval_95": [
+          0.9817246596448612,
+          1.0
+        ],
+        "named_share": 1.0
+      },
+      "linkonly": {
+        "detected_share": 0.965,
+        "named_interval_95": [
+          0.0,
+          0.018275340355136283
+        ],
+        "named_share": 0.0
+      },
+      "recompute": {
+        "detected_share": 1.0,
+        "named_interval_95": [
+          0.9817246596448612,
+          1.0
+        ],
+        "named_share": 1.0
+      }
+    },
+    "len": 32,
+    "named_share_flip_anchored": 1.0,
+    "named_share_flip_keyed": 1.0,
+    "named_share_flip_linkonly": 0.0,
+    "named_share_flip_recompute": 1.0,
+    "named_share_rewrite_anchored": 0.0,
+    "named_share_rewrite_keyed": 1.0,
+    "named_share_rewrite_linkonly": 0.0,
+    "named_share_rewrite_recompute": 0.0,
+    "rewrite": {
+      "anchored": {
+        "detected_share": 1.0,
+        "named_interval_95": [
+          0.0,
+          0.018275340355136283
+        ],
+        "named_share": 0.0
+      },
+      "keyed": {
+        "detected_share": 1.0,
+        "named_interval_95": [
+          0.9817246596448612,
+          1.0
+        ],
+        "named_share": 1.0
+      },
+      "linkonly": {
+        "detected_share": 0.0,
+        "named_interval_95": [
+          0.0,
+          0.018275340355136283
+        ],
+        "named_share": 0.0
+      },
+      "recompute": {
+        "detected_share": 0.0,
+        "named_interval_95": [
+          0.0,
+          0.018275340355136283
+        ],
+        "named_share": 0.0
+      }
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- localisebench --seed 7 --chains 200 --len 32 --out results/1332-localisebench.json",
+    "data_sources": [
+      {
+        "license": "MIT (generated, no external data)",
+        "url": "synthetic:seeded"
+      }
+    ],
+    "hardware": "linux x86_64 (cpu only)",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:11:01Z",
+    "wall_s": 0.06886082
+  }
+}
